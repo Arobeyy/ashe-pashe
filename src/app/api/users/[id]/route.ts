@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server"
+import { NextResponse, connection, type NextRequest } from "next/server"
 import { getSession } from "@/lib/auth"
 import {
   getUserProfile,
@@ -21,6 +21,7 @@ export async function GET(
   request: NextRequest,
   context: RouteContext,
 ): Promise<NextResponse<ApiResponse<UserWithListings>>> {
+  await connection()
   try {
     const { id } = await context.params
     const session = await getSession(request)

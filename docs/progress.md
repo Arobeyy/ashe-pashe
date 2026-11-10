@@ -21,7 +21,7 @@
 | **Messaging** | Private Messaging & Photo Sharing (DEC-012) | ✅ Completed |
 | **Phase 9** | Post a Listing (Creation Flow) | ✅ Completed |
 | **Phase 10** | Saved Listings | ✅ Completed |
-| **Phase 11** | User Profile | ⬜ Todo |
+| **Phase 11** | User Profile | ✅ Completed |
 | **Phase 12** | Admin Panel & Moderation | ⬜ Todo |
 | **Phase 13** | Polish, Accessibility & QA | ⬜ Todo |
 
@@ -172,6 +172,6 @@
 ---
 
 ## 🚀 Immediate Next Step
-* **Phase 11 — User Profile:** Build public profile view (`/[lang]/profile/[id]`) and editable profile form (`/[lang]/profile/edit`).
+* **Phase 12 — Admin Panel & Moderation:** Build admin route guard, report review queue, and listing moderation management.
 
 

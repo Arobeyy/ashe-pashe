@@ -197,10 +197,10 @@
 
 | Step | Task | Status |
 | :--- | :--- | :--- |
-| 11-A | `/[lang]/profile/[id]` — avatar, cover banner, name, occupation, bio, interests, listing grid | ⬜ |
-| 11-B | `/[lang]/profile/edit` — own profile form: all fields, avatar upload, cover upload, interests multi-select | ⬜ |
-| 11-C | `GET /api/users/[id]` — public profile endpoint | ⬜ |
-| 11-D | `PATCH /api/users/[id]` — own profile only, ownership check | ⬜ |
+| 11-A | `/[lang]/profile/[id]` — avatar, cover banner, name, occupation, bio, interests, listing grid | ✅ |
+| 11-B | `/[lang]/profile/edit` — own profile form: all fields, avatar upload, cover upload, interests multi-select | ✅ |
+| 11-C | `GET /api/users/[id]` — public profile endpoint | ✅ |
+| 11-D | `PATCH /api/users/[id]` — own profile only, ownership check | ✅ |
 
 > ⚠️ **Wireframe check required before starting.**
 

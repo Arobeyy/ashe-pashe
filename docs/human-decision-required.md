@@ -174,6 +174,19 @@ This document tracks design, UX, and architectural decisions requiring user/stak
 
 ---
 
+### DEC-014: User Profile Tabs Architecture & Contact Privacy Policy
+* **Phase:** Phase 11 (User Profile)
+* **Wireframe Reference:** [`docs/wireframes/user profile.jpeg`](file:///home/arobey/ashe-pashe/docs/wireframes/user%20profile.jpeg)
+* **Context:** How should user profile information, listings, and privacy preferences be presented?
+* **Options:**
+  * **Option A (Recommended & Implemented): Wireframe-inspired 3-tab layout (Overview, Listings, Saved [Owner only]) with strict phone privacy masking.** Displays cover banner with fallback geometry, overlapping avatar, About Me card with attributes, and interest chips. Phone number is visible only to logged-in users if the user enabled `showContactInfo` in profile settings, protecting numbers from web scrapers.
+  * **Option B: Single continuous page without tabs.** Long scrollable page with about section, all listings, and saved listings stacked vertically.
+* **Status:** `✅ Decided`
+* **Choice:** Option A (Wireframe-inspired 3-tab layout with strict phone privacy masking)
+* **Rationale:** Prevents vertical scroll fatigue on mobile, matches hand-drawn wireframe specification, and safeguards personal phone numbers from scrapers.
+
+---
+
 ## 🟢 Previously Decided
 
 | ID | Topic | Decision | Date |
