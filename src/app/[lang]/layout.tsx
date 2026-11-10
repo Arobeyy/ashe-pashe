@@ -26,6 +26,10 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: 'Ashepashe',
   description: 'Ashepashe',
+  icons: {
+    icon: [{ url: '/logo-icon.svg', type: 'image/svg+xml' }],
+    apple: '/logo-icon.svg',
+  },
 }
 
 export async function generateStaticParams() {

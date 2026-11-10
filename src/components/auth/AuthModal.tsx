@@ -4,6 +4,7 @@ import * as React from "react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { AuthTabs } from "@/components/auth/AuthTabs"
+import { Logo } from "@/components/common/Logo"
 import { useMediaQuery } from "@/hooks/useMediaQuery"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
 import type { UserPublic } from "@/types"
@@ -81,9 +82,7 @@ export function AuthModalProvider({ children, lang, dict }: AuthModalProviderPro
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogContent className="sm:max-w-md p-6">
             <DialogHeader className="text-center pb-2">
-              <div className="mx-auto flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold text-lg shadow-xs mb-1">
-                আ
-              </div>
+              <Logo variant="icon" className="mx-auto size-10 mb-1" />
               <DialogTitle className="text-xl font-bold tracking-tight">
                 {dict.common.appName}
               </DialogTitle>
@@ -106,9 +105,7 @@ export function AuthModalProvider({ children, lang, dict }: AuthModalProviderPro
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetContent side="bottom" className="rounded-t-2xl max-h-[90vh] overflow-y-auto px-4 pt-4 pb-8">
             <SheetHeader className="text-center pb-2">
-              <div className="mx-auto flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold text-base shadow-xs mb-1">
-                আ
-              </div>
+              <Logo variant="icon" className="mx-auto size-9 mb-1" />
               <SheetTitle className="text-lg font-bold tracking-tight">
                 {dict.common.appName}
               </SheetTitle>

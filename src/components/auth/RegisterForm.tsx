@@ -7,6 +7,7 @@ import { AlertCircle, Briefcase, ChevronDown, Loader2, Lock, Mail, Phone, User }
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Logo } from "@/components/common/Logo"
 import { useCurrentUser } from "@/hooks/useCurrentUser"
 import type { ApiResponse, UserPublic } from "@/types"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
@@ -93,9 +94,7 @@ export function RegisterForm({ lang, dict, from }: RegisterFormProps) {
     <div className="flex flex-1 items-center justify-center px-4 py-8 md:py-16">
       <Card className="w-full max-w-md border-border shadow-sm">
         <CardHeader className="text-center space-y-2 pb-4">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold text-xl shadow-xs">
-            আ
-          </div>
+          <Logo variant="icon" className="mx-auto size-12" />
           <CardTitle className="text-2xl font-bold tracking-tight">
             {dict.auth?.createAccount ?? "Create an account"}
           </CardTitle>

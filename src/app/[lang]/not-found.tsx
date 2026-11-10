@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Compass, Home, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Logo } from "@/components/common/Logo"
 
 // Renders localized 404 page for unmatched routes inside language segment
 export default function NotFound() {
@@ -13,8 +14,8 @@ export default function NotFound() {
 
   return (
     <div className="flex-1 min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-16">
-      <div className="size-20 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 shadow-xs">
-        <Compass className="size-10" />
+      <div className="mb-6">
+        <Logo variant="icon" className="size-16" />
       </div>
 
       <div className="inline-flex items-center rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground mb-4">

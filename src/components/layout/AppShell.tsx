@@ -18,6 +18,7 @@ import {
 import { useCurrentUser } from "@/hooks/useCurrentUser"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { Logo } from "@/components/common/Logo"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
 
 type AppShellProps = {
@@ -96,9 +97,7 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
       <aside className="fixed top-0 bottom-0 left-0 z-30 hidden md:flex md:w-64 md:flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
         <div className="flex items-center justify-between px-5 py-4 border-b border-sidebar-border">
           <Link href={`/${lang}`} className="flex items-center gap-3 group">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold text-base transition-transform group-hover:scale-105">
-              আ
-            </div>
+            <Logo variant="icon" className="size-9 transition-transform group-hover:scale-105" />
             <div className="flex flex-col">
               <span className="font-heading font-bold text-lg leading-tight tracking-tight text-sidebar-foreground">
                 {dict?.common?.appName ?? "Ashepashe"}
@@ -309,10 +308,8 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
 
       <div className="flex-1 flex flex-col pb-16 md:pb-0 md:pl-64">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur md:hidden">
-          <Link href={`/${lang}`} className="flex items-center gap-2">
-            <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground font-bold text-sm">
-              আ
-            </div>
+          <Link href={`/${lang}`} className="flex items-center gap-2.5">
+            <Logo variant="icon" className="size-7" />
             <span className="font-heading font-bold text-base tracking-tight text-foreground">
               {dict?.common?.appName ?? "Ashepashe"}
             </span>

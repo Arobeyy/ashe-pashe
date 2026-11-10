@@ -1,14 +1,15 @@
 import "./globals.css"
 import Link from "next/link"
-import { Compass, Home, Search } from "lucide-react"
+import { Home, Search } from "lucide-react"
+import { Logo } from "@/components/common/Logo"
 
 // Renders fallback 404 page for unmatched routes outside language prefix
 export default function RootNotFound() {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col items-center justify-center bg-background text-foreground px-4 py-16 font-sans">
-        <div className="size-20 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 shadow-xs">
-          <Compass className="size-10" />
+        <div className="mb-6">
+          <Logo variant="icon" className="size-16" />
         </div>
 
         <div className="inline-flex items-center rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground mb-4">
