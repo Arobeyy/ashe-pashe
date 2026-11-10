@@ -187,6 +187,18 @@ This document tracks design, UX, and architectural decisions requiring user/stak
 
 ---
 
+### DEC-015: Admin Moderation Actions & Real-Time Workflow
+* **Phase:** Phase 12 (Admin Panel & Moderation)
+* **Context:** How should administrators triage user reports and moderate student accommodation listings?
+* **Options:**
+  * **Option A (Recommended & Implemented): Two-tab unified moderation hub (Reports Queue + Listings Moderation) with one-click inline actions.** Open reports display embedded accommodation snippet and allow one-click Resolve/Dismiss with Reopen capability. Listings table/card view allows instant Approve/Reject/Set Pending state changes.
+  * **Option B: Separate isolated admin views on separate URLs with full-page form reloads.**
+* **Status:** `✅ Decided`
+* **Choice:** Option A (Two-tab unified moderation hub with one-click inline actions)
+* **Rationale:** Allows moderators to rapidly review reported spam or fraudulent listings and change visibility states without page reloads or tedious multi-step workflows.
+
+---
+
 ## 🟢 Previously Decided
 
 | ID | Topic | Decision | Date |

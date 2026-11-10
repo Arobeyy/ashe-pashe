@@ -22,7 +22,7 @@
 | **Phase 9** | Post a Listing (Creation Flow) | ✅ Completed |
 | **Phase 10** | Saved Listings | ✅ Completed |
 | **Phase 11** | User Profile | ✅ Completed |
-| **Phase 12** | Admin Panel & Moderation | ⬜ Todo |
+| **Phase 12** | Admin Panel & Moderation | ✅ Completed |
 | **Phase 13** | Polish, Accessibility & QA | ⬜ Todo |
 
 ---
@@ -172,6 +172,6 @@
 ---
 
 ## 🚀 Immediate Next Step
-* **Phase 12 — Admin Panel & Moderation:** Build admin route guard, report review queue, and listing moderation management.
+* **Phase 13 — Polish, Accessibility & QA:** Skeletons, empty states, 404/500 error pages, SEO metadata, responsive QA at 375px & 1280px, design token audit, TypeScript strict verification, and seed verification.
 
 
