@@ -537,7 +537,7 @@ export function AdminDashboardContainer({
                               alt={report.reporter.name}
                             />
                           ) : null}
-                          <AvatarFallback className="text-[10px]">
+                          <AvatarFallback className="text-xs">
                             {report.reporter.name.slice(0, 1).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
@@ -779,7 +779,7 @@ export function AdminDashboardContainer({
                                     alt={listing.owner.name}
                                   />
                                 ) : null}
-                                <AvatarFallback className="text-[10px]">
+                                <AvatarFallback className="text-xs">
                                   {listing.owner.name.slice(0, 1).toUpperCase()}
                                 </AvatarFallback>
                               </Avatar>
@@ -930,7 +930,7 @@ export function AdminDashboardContainer({
                                     ? "destructive"
                                     : "outline"
                               }
-                              className="text-[10px] shrink-0"
+                              className="text-xs shrink-0"
                             >
                               {listing.moderationStatus}
                             </Badge>

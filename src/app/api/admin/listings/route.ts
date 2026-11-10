@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server"
+import { NextResponse, connection, type NextRequest } from "next/server"
 import { getSession } from "@/lib/auth"
 import { getAdminListings } from "@/lib/admin"
 import type { AdminListingItem, ApiResponse } from "@/types"
@@ -7,6 +7,7 @@ import type { AdminListingItem, ApiResponse } from "@/types"
 export async function GET(
   request: NextRequest,
 ): Promise<NextResponse<ApiResponse<AdminListingItem[]>>> {
+  await connection()
   try {
     const session = await getSession(request)
     if (!session) {
