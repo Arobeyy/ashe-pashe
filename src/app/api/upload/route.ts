@@ -6,7 +6,6 @@ import path from "path"
 const ALLOWED_EXTENSIONS = new Set(["jpg", "jpeg", "png", "webp", "gif"])
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024
 
-export const dynamic = "force-dynamic"
 
 export async function POST(request: NextRequest) {
   try {

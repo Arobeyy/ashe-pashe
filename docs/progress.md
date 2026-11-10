@@ -20,7 +20,7 @@
 | **Phase 8** | Comments & Reports API | ✅ Completed |
 | **Messaging** | Private Messaging & Photo Sharing (DEC-012) | ✅ Completed |
 | **Phase 9** | Post a Listing (Creation Flow) | ✅ Completed |
-| **Phase 10** | Saved Listings | ⬜ Todo |
+| **Phase 10** | Saved Listings | ✅ Completed |
 | **Phase 11** | User Profile | ⬜ Todo |
 | **Phase 12** | Admin Panel & Moderation | ⬜ Todo |
 | **Phase 13** | Polish, Accessibility & QA | ⬜ Todo |
@@ -154,6 +154,24 @@
 
 ---
 
+### Phase 10 — Saved Listings (Completed)
+* **Saved Listings Module (`src/lib/saved.ts`):** Direct server functions `getSavedListings`, `getSavedListingIds`, and `toggleSaveListing` for direct Prisma queries without HTTP overhead in Server Components.
+* **Bookmark & Saved API (`POST` & `GET /api/saved`):**
+  * `POST /api/saved`: Toggles save/unsave for a listing, returns `{ saved: boolean, listingId: string, savedCount: number }`.
+  * `GET /api/saved`: Auth-protected; supports `?idsOnly=true` returning string IDs, or returns full `ListingCard[]` with photo records, owner info, and badges.
+* **Saved Listings Page (`src/app/[lang]/saved/page.tsx`):**
+  * Server Component verifying cookie session; redirects unauthenticated visitors to `/${lang}/login?from=/${lang}/saved`.
+  * Calls `getSavedListings` directly on the server and renders `SavedListingsContainer`.
+* **Client Container (`SavedListingsContainer.tsx` & `SavedEmptyState.tsx`):**
+  * Responsive layout: mobile (<768px) and desktop (>=768px) in a single component using design tokens.
+  * Live unsave toggle with a temporary floating "Undo" banner restoring saved state with a single tap.
+  * View mode switcher (Grid vs Feed) and status filter (All vs Available Only).
+  * High-quality empty state with localized bookmark illustrations and a direct call to action to explore the feed.
+  * Localized in English and Bengali (`en.json`, `bn.json`).
+
+---
+
 ## 🚀 Immediate Next Step
-* **Phase 10 — Saved Listings:** Build bookmark toggle API, saved listings retrieval, and responsive saved listings page.
+* **Phase 11 — User Profile:** Build public profile view (`/[lang]/profile/[id]`) and editable profile form (`/[lang]/profile/edit`).
+
 

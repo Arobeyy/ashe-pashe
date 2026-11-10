@@ -45,7 +45,7 @@ const VALID_ACCOMMODATION_TYPES: AccommodationType[] = ["SEAT", "ROOM", "FLAT"]
 const VALID_GENDER_PREFERENCES: GenderPreference[] = ["MALE", "FEMALE", "ANY"]
 const VALID_TENANT_TYPES: TenantType[] = ["BACHELOR", "FAMILY", "ANY"]
 
-function parseFacilities(input: unknown): string[] {
+export function parseFacilities(input: unknown): string[] {
   if (Array.isArray(input)) {
     return input.map((item) => String(item).trim()).filter(Boolean)
   }

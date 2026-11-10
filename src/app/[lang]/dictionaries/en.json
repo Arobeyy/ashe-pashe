@@ -324,5 +324,18 @@
       "locationRequired": "Please set a location on the map",
       "photosRecommended": "At least one photo is recommended"
     }
+  },
+  "saved": {
+    "title": "Saved Listings",
+    "subtitle": "Keep track of accommodations and rooms you are interested in",
+    "count": "{count} saved places",
+    "countSingle": "1 saved place",
+    "emptyTitle": "No saved listings yet",
+    "emptySubtitle": "Bookmark accommodations you like while browsing to easily compare and return to them later.",
+    "exploreButton": "Explore Feed",
+    "removedNotice": "Removed from saved listings",
+    "undo": "Undo",
+    "filterAll": "All",
+    "filterAvailable": "Available Only"
   }
 }

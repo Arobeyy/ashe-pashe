@@ -185,9 +185,9 @@
 
 | Step | Task | Status |
 | :--- | :--- | :--- |
-| 10-A | `POST /api/saved` — toggle save/unsave, return new saved state | ⬜ |
-| 10-B | `GET /api/saved` — auth required; return all saved listings | ⬜ |
-| 10-C | `/[lang]/saved` page — grid of saved cards, empty state | ⬜ |
+| 10-A | `POST /api/saved` — toggle save/unsave, return new saved state | ✅ |
+| 10-B | `GET /api/saved` — auth required; return all saved listings | ✅ |
+| 10-C | `/[lang]/saved` page — grid of saved cards, empty state | ✅ |
 
 ---
 
