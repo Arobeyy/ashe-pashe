@@ -167,13 +167,13 @@
 
 | Step | Task | Status |
 | :--- | :--- | :--- |
-| 9-A | `/[lang]/post` page — auth-gated, multi-step or single-scroll | ⬜ |
-| 9-B | Step 1: Basic info — title, description, type, rent, bills | ⬜ |
-| 9-C | Step 2: Location — Leaflet map pin picker, area + address fields | ⬜ |
-| 9-D | Step 3: Details — gender pref, tenant type, facilities chip multi-select, flat info | ⬜ |
-| 9-E | Step 4: Photos — multi-file upload, preview, reorder, remove; `POST /api/upload` writes to `public/uploads/` | ⬜ |
-| 9-F | Step 5: Review + Submit — preview card, available-from date picker, submit | ⬜ |
-| 9-G | On success — redirect to new listing detail page | ⬜ |
+| 9-A | `/[lang]/post` page — auth-gated, multi-step or single-scroll | ✅ |
+| 9-B | Step 1: Basic info — title, description, type, rent, bills | ✅ |
+| 9-C | Step 2: Location — Leaflet map pin picker, area + address fields | ✅ |
+| 9-D | Step 3: Details — gender pref, tenant type, facilities chip multi-select, flat info | ✅ |
+| 9-E | Step 4: Photos — multi-file upload, preview, reorder, remove; `POST /api/upload` writes to `public/uploads/` | ✅ |
+| 9-F | Step 5: Review + Submit — preview card, available-from date picker, submit | ✅ |
+| 9-G | On success — redirect to new listing detail page | ✅ |
 
 > ⚠️ **Wireframe check required before starting.**
 

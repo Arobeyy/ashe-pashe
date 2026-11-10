@@ -119,6 +119,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
         totalWashrooms: formData.get("totalWashrooms") ? Number(formData.get("totalWashrooms")) : null,
         balconies: formData.get("balconies") ? Number(formData.get("balconies")) : null,
         floorLevel: formData.get("floorLevel") ? Number(formData.get("floorLevel")) : null,
+        locationPrecision: (formData.get("locationPrecision")?.toString().trim() as "APPROXIMATE" | "EXACT") || "APPROXIMATE",
         availableFrom: formData.get("availableFrom")?.toString(),
       }
 
@@ -218,6 +219,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
         totalWashrooms: payload.totalWashrooms ?? null,
         balconies: payload.balconies ?? null,
         floorLevel: payload.floorLevel ?? null,
+        locationPrecision: payload.locationPrecision === "EXACT" ? "EXACT" : "APPROXIMATE",
         availableFrom: availableDate,
         availabilityStatus: "AVAILABLE",
         moderationStatus: "APPROVED",
@@ -242,6 +244,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
       address: created.address,
       latitude: created.latitude,
       longitude: created.longitude,
+      locationPrecision: (created.locationPrecision as "APPROXIMATE" | "EXACT") || "APPROXIMATE",
       accommodationType: created.accommodationType as AccommodationType,
       genderPreference: created.genderPreference as GenderPreference,
       tenantType: created.tenantType as TenantType,
