@@ -199,6 +199,18 @@ This document tracks design, UX, and architectural decisions requiring user/stak
 
 ---
 
+### DEC-016: Official Vector Brand Mark & Dual Logo Representation
+* **Phase:** Branding & Final Integration
+* **Context:** Creating the visual brand identity for "ashepashe" (আশেপাশে), representing nearby student accommodations and community housing.
+* **Options:**
+  * **Option A (Recommended & Implemented): Geolocation Pin embracing Home Shelter & Bengali Script.** Features an emerald gradient map pin with a warm amber arched doorway and beacon window, paired with "ashepashe" typography and Bengali script "আশেপাশে". Dual format: `logo-icon.svg` (compact 64x64) and `logo.svg` (full lockup 240x60). Dark and light mode adaptive using design tokens.
+  * **Option B: Generic typographic wordmark without graphic icon mark.**
+* **Status:** `✅ Decided`
+* **Choice:** Option A (Geolocation Pin embracing Home Shelter & Bengali Script with dual icon/full formats)
+* **Rationale:** Instantly communicates geolocation proximity ("nearby") and housing security while honoring the local cultural context with authentic Bengali typography.
+
+---
+
 ## 🟢 Previously Decided
 
 | ID | Topic | Decision | Date |
