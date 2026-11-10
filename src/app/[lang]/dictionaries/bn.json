@@ -424,5 +424,66 @@
       "successMessage": "প্রোফাইল সফলভাবে আপডেট হয়েছে!",
       "errorMessage": "প্রোফাইল আপডেট করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
     }
+  },
+  "admin": {
+    "title": "অ্যাডমিন ড্যাশবোর্ড",
+    "subtitle": "প্ল্যাটফর্ম মডারেশন, অভিযোগ নিষ্পত্তি ও বিজ্ঞাপন তদারকি।",
+    "stats": {
+      "openReports": "অমীমাংসিত অভিযোগ",
+      "pendingModeration": "অনুমোদনের অপেক্ষায়",
+      "totalListings": "মোট বিজ্ঞাপন",
+      "totalUsers": "মোট ব্যবহারকারী"
+    },
+    "tabs": {
+      "reportsQueue": "অভিযোগ তালিকা",
+      "listingsModeration": "বিজ্ঞাপন মডারেশন"
+    },
+    "reports": {
+      "title": "অভিযোগের তালিকা",
+      "filterAll": "সব",
+      "filterOpen": "নতুন/চলমান",
+      "filterResolved": "মীমাংসিত",
+      "filterDismissed": "বাতিল",
+      "emptyTitle": "কোনো অভিযোগ পাওয়া যায়নি",
+      "emptyDesc": "এই ফিল্টারে বর্তমানে কোনো অভিযোগ নেই।",
+      "reportedBy": "অভিযোগকারী",
+      "reason": "কারণ",
+      "details": "বিস্তারিত বিবরণ",
+      "viewListing": "বিজ্ঞাপন দেখুন",
+      "resolve": "মীমাংসা করুন",
+      "dismiss": "বাতিল করুন",
+      "resolving": "মীমাংসা হচ্ছে...",
+      "dismissing": "বাতিল হচ্ছে...",
+      "status": "অবস্থা",
+      "reasons": {
+        "SCAM": "প্রতারণা সন্দেহ",
+        "INACCURATE": "ভুল বা অসত্য তথ্য",
+        "NO_LONGER_AVAILABLE": "বাসা খালি নেই",
+        "DUPLICATE": "একাধিকবার পোস্টকৃত",
+        "INAPPROPRIATE": "অনুপযুক্ত বিষয়বস্তু",
+        "OTHER": "অন্যান্য কারণ"
+      }
+    },
+    "listings": {
+      "title": "বিজ্ঞাপন মডারেশন",
+      "searchPlaceholder": "শিরোনাম, এলাকা বা মালিকের নাম খুঁজুন...",
+      "filterAll": "সব",
+      "filterPending": "অপেক্ষারত",
+      "filterApproved": "অনুমোদিত",
+      "filterRejected": "প্রত্যাখ্যাত",
+      "emptyTitle": "কোনো বিজ্ঞাপন পাওয়া যায়নি",
+      "emptyDesc": "অনুসন্ধানের সাথে মেলে এমন কোনো বিজ্ঞাপন নেই।",
+      "postedBy": "পোস্ট করেছেন",
+      "rent": "ভাড়া",
+      "status": "মডারেশন স্ট্যাটাস",
+      "actions": "পদক্ষেপ",
+      "approve": "অনুমোদন করুন",
+      "reject": "প্রত্যাখ্যান করুন",
+      "setPending": "অপেক্ষারত রাখুন",
+      "approving": "অনুমোদন হচ্ছে...",
+      "rejecting": "প্রত্যাখ্যান হচ্ছে...",
+      "settingPending": "সেট হচ্ছে...",
+      "viewListing": "দেখুন"
+    }
   }
 }

@@ -6,6 +6,7 @@ import {
   GraduationCap,
   Pencil,
   Calendar,
+  ShieldAlert,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -129,17 +130,33 @@ export function ProfileHeader({
           {/* Action Buttons */}
           <div className="flex items-center gap-2 pt-2 md:pt-0 md:pb-1 shrink-0">
             {isOwner ? (
-              <Button
-                render={
-                  <Link
-                    href={`/${lang}/profile/edit`}
-                    className="gap-2 h-10 px-4 min-h-11 inline-flex items-center"
-                  />
-                }
-              >
-                <Pencil className="size-4" />
-                <span>{dict.profile?.editProfile ?? "Edit Profile"}</span>
-              </Button>
+              <>
+                {user.role === "ADMIN" && (
+                  <Button
+                    variant="outline"
+                    render={
+                      <Link
+                        href={`/${lang}/admin`}
+                        className="gap-2 h-10 px-4 min-h-11 inline-flex items-center"
+                      />
+                    }
+                  >
+                    <ShieldAlert className="size-4 text-primary" />
+                    <span>{dict.admin?.title ?? "Admin"}</span>
+                  </Button>
+                )}
+                <Button
+                  render={
+                    <Link
+                      href={`/${lang}/profile/edit`}
+                      className="gap-2 h-10 px-4 min-h-11 inline-flex items-center"
+                    />
+                  }
+                >
+                  <Pencil className="size-4" />
+                  <span>{dict.profile?.editProfile ?? "Edit Profile"}</span>
+                </Button>
+              </>
             ) : (
               <>
                 <MessageHostButton

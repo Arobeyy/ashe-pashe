@@ -268,5 +268,36 @@ export type ConversationDetail = {
   messages: MessageItem[]
 }
 
+export type AdminStats = {
+  openReportsCount: number
+  pendingListingsCount: number
+  totalListingsCount: number
+  totalUsersCount: number
+}
+
+export type AdminListingItem = {
+  id: string
+  title: string
+  area: string
+  address: string
+  monthlyRent: number
+  billsIncluded: boolean
+  accommodationType: AccommodationType
+  availabilityStatus: AvailabilityStatus
+  moderationStatus: ModerationStatus
+  createdAt: string
+  photos: PhotoItem[]
+  owner: {
+    id: string
+    name: string
+    email: string
+    avatarUrl: string | null
+  }
+}
+
+export type UpdateListingModerationInput = {
+  moderationStatus: "PENDING" | "APPROVED" | "REJECTED"
+}
+
 
 

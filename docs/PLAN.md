@@ -212,10 +212,10 @@
 
 | Step | Task | Status |
 | :--- | :--- | :--- |
-| 12-A | `/[lang]/admin` — admin-only route (middleware guard) | ⬜ |
-| 12-B | Reports queue — paginated `OPEN` reports, listing preview, one-click Resolve/Dismiss | ⬜ |
-| 12-C | Listing moderation table — toggle `moderationStatus` per listing | ⬜ |
-| 12-D | `PATCH /api/admin/listings/[id]/moderation` — admin only | ⬜ |
+| 12-A | `/[lang]/admin` — admin-only route (middleware guard) | ✅ |
+| 12-B | Reports queue — paginated `OPEN` reports, listing preview, one-click Resolve/Dismiss | ✅ |
+| 12-C | Listing moderation table — toggle `moderationStatus` per listing | ✅ |
+| 12-D | `PATCH /api/admin/listings/[id]/moderation` — admin only | ✅ |
 
 ---
 

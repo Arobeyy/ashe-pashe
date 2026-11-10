@@ -424,5 +424,66 @@
       "successMessage": "Profile updated successfully!",
       "errorMessage": "Failed to update profile. Please check the fields and try again."
     }
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "subtitle": "Platform moderation, reports management, and listing review.",
+    "stats": {
+      "openReports": "Open Reports",
+      "pendingModeration": "Pending Moderation",
+      "totalListings": "Total Listings",
+      "totalUsers": "Total Users"
+    },
+    "tabs": {
+      "reportsQueue": "Reports Queue",
+      "listingsModeration": "Listings Moderation"
+    },
+    "reports": {
+      "title": "Reports Queue",
+      "filterAll": "All",
+      "filterOpen": "Open",
+      "filterResolved": "Resolved",
+      "filterDismissed": "Dismissed",
+      "emptyTitle": "No reports found",
+      "emptyDesc": "There are no reports matching the selected filter.",
+      "reportedBy": "Reported by",
+      "reason": "Reason",
+      "details": "Details",
+      "viewListing": "View Listing",
+      "resolve": "Resolve",
+      "dismiss": "Dismiss",
+      "resolving": "Resolving...",
+      "dismissing": "Dismissing...",
+      "status": "Status",
+      "reasons": {
+        "SCAM": "Suspected Scam",
+        "INACCURATE": "Inaccurate Details",
+        "NO_LONGER_AVAILABLE": "No Longer Available",
+        "DUPLICATE": "Duplicate Post",
+        "INAPPROPRIATE": "Inappropriate Content",
+        "OTHER": "Other Reason"
+      }
+    },
+    "listings": {
+      "title": "Listings Moderation",
+      "searchPlaceholder": "Search listings by title, area, or owner...",
+      "filterAll": "All",
+      "filterPending": "Pending",
+      "filterApproved": "Approved",
+      "filterRejected": "Rejected",
+      "emptyTitle": "No listings found",
+      "emptyDesc": "No accommodations match your filter or search query.",
+      "postedBy": "Posted by",
+      "rent": "Rent",
+      "status": "Moderation Status",
+      "actions": "Actions",
+      "approve": "Approve",
+      "reject": "Reject",
+      "setPending": "Set Pending",
+      "approving": "Approving...",
+      "rejecting": "Rejecting...",
+      "settingPending": "Setting...",
+      "viewListing": "View"
+    }
   }
 }
