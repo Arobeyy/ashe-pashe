@@ -161,6 +161,19 @@ This document tracks design, UX, and architectural decisions requiring user/stak
 
 ---
 
+### DEC-013: Saved Listings Unsave Behavior & Undo Grace Period
+* **Phase:** Phase 10 (Saved Listings)
+* **Context:** When a user clicks the bookmark icon on a saved listing page to remove it, how should the UI handle accidental taps?
+* **Options:**
+  * **Option A (Recommended & Implemented): Optimistic card removal with floating 6-second "Undo" toast.** The card disappears smoothly from the list; a compact toast with an "Undo" action appears. Clicking Undo restores the card and re-saves the listing in the DB.
+  * **Option B: Immediate removal without undo option.** Unsaving immediately deletes the card from view with no recovery option unless the user finds the listing again on the feed.
+  * **Option C: Confirmation dialog before removing.** Shows a modal prompt on every unsave click. (Creates excessive friction for quick cleanup).
+* **Status:** `✅ Decided`
+* **Choice:** Option A (Optimistic removal with 6-second floating Undo toast)
+* **Rationale:** Balances frictionless fast cleanup with protection against accidental taps on mobile touchscreens without intrusive confirmation modal popups.
+
+---
+
 ## 🟢 Previously Decided
 
 | ID | Topic | Decision | Date |
