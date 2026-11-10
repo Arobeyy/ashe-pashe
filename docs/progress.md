@@ -19,7 +19,7 @@
 | **Phase 7** | Listing Detail Page | ✅ Completed |
 | **Phase 8** | Comments & Reports API | ✅ Completed |
 | **Messaging** | Private Messaging & Photo Sharing (DEC-012) | ✅ Completed |
-| **Phase 9** | Post a Listing (Creation Flow) | ⬜ Todo |
+| **Phase 9** | Post a Listing (Creation Flow) | ✅ Completed |
 | **Phase 10** | Saved Listings | ⬜ Todo |
 | **Phase 11** | User Profile | ⬜ Todo |
 | **Phase 12** | Admin Panel & Moderation | ⬜ Todo |
@@ -155,5 +155,5 @@
 ---
 
 ## 🚀 Immediate Next Step
-* **Phase 9 — Post a Listing:** Build multi-step listing submission flow with Leaflet map pin picker and photo uploads.
+* **Phase 10 — Saved Listings:** Build bookmark toggle API, saved listings retrieval, and responsive saved listings page.
 
