@@ -225,14 +225,14 @@
 
 | Step | Task | Status |
 | :--- | :--- | :--- |
-| 13-A | Loading skeletons — feed, detail page, profile | ⬜ |
-| 13-B | Empty states — no search results, no saved listings, no profile listings | ⬜ |
-| 13-C | Error pages — 404 and 500 matching design system | ⬜ |
-| 13-D | SEO — `generateMetadata` on listing detail and profile pages | ⬜ |
-| 13-E | Responsive QA — verify every page at 375px and 1280px (checklist in `07_RESPONSIVE_LAYOUT.md`) | ⬜ |
-| 13-F | Token audit — `grep -r 'bg-\[' src/` must return nothing | ⬜ |
-| 13-G | TypeScript strict pass — `npx tsc --noEmit` exits clean | ⬜ |
-| 13-H | Seed verification — run `prisma db seed`, confirm listings appear on feed | ⬜ |
+| 13-A | Loading skeletons — feed, detail page, profile | ✅ |
+| 13-B | Empty states — no search results, no saved listings, no profile listings | ✅ |
+| 13-C | Error pages — 404 and 500 matching design system | ✅ |
+| 13-D | SEO — `generateMetadata` on listing detail and profile pages | ✅ |
+| 13-E | Responsive QA — verify every page at 375px and 1280px (checklist in `07_RESPONSIVE_LAYOUT.md`) | ✅ |
+| 13-F | Token audit — `grep -r 'bg-\[' src/` must return nothing | ✅ |
+| 13-G | TypeScript strict pass — `npx tsc --noEmit` exits clean | ✅ |
+| 13-H | Seed verification — run `prisma db seed`, confirm listings appear on feed | ✅ |
 
 ---
 

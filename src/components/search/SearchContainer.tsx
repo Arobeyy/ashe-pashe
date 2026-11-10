@@ -47,7 +47,7 @@ import type { Dictionary } from "@/app/[lang]/dictionaries"
 const SearchMap = dynamic(() => import("./SearchMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full min-h-[350px] items-center justify-center bg-muted/40 rounded-xl">
+    <div className="flex h-full w-full min-h-80 items-center justify-center bg-muted/40 rounded-xl">
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <Loader2 className="size-4 animate-spin text-primary" />
         <span>Loading map...</span>
@@ -317,7 +317,7 @@ export function SearchContainer({
       : null
 
   return (
-    <div className="flex-1 w-full max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-6 flex flex-col gap-5">
+    <div className="flex-1 w-full max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-6 flex flex-col gap-5 pb-20 md:pb-6">
       {/* Search Header Bar */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
@@ -395,7 +395,7 @@ export function SearchContainer({
             <SlidersHorizontal className="size-4 text-primary" />
             <span className="text-xs font-semibold">{dict?.search?.filters ?? "Filters"}</span>
             {activeFilterCount > 0 && (
-              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                 {activeFilterCount}
               </span>
             )}
@@ -599,7 +599,7 @@ export function SearchContainer({
                 size="lg"
                 onClick={handleLoadMore}
                 disabled={isLoadingMore}
-                className="min-w-[160px] gap-2 min-h-[44px]"
+                className="min-w-40 gap-2 min-h-11"
               >
                 {isLoadingMore ? (
                   <>
@@ -616,7 +616,7 @@ export function SearchContainer({
 
         {/* Desktop Sticky Map Panel */}
         {showDesktopMap && (
-          <div className="hidden lg:block w-[420px] xl:w-[480px] shrink-0 sticky top-20 self-start h-[calc(100vh-6rem)] rounded-xl border border-border overflow-hidden shadow-sm">
+          <div className="hidden lg:block w-96 xl:w-112 shrink-0 sticky top-20 self-start h-[calc(100vh-6rem)] rounded-xl border border-border overflow-hidden shadow-sm">
             <SearchMap
               center={mapCenter}
               radiusKm={filters.radius}

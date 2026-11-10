@@ -1,4 +1,5 @@
 import { Suspense } from "react"
+import type { Metadata } from "next"
 import { getDictionary } from "../dictionaries"
 import { getListings } from "@/lib/listings"
 import { getSession } from "@/lib/auth"
@@ -21,6 +22,29 @@ function parseNumber(value: string | string[] | undefined): number | undefined {
 function parseString(value: string | string[] | undefined): string | undefined {
   if (!value || Array.isArray(value)) return undefined
   return value.trim() || undefined
+}
+
+// Generates dynamic search page metadata based on query parameters and language
+export async function generateMetadata({
+  params,
+  searchParams,
+}: SearchPageProps): Promise<Metadata> {
+  const [{ lang }, rawSearchParams] = await Promise.all([params, searchParams])
+  const dict = await getDictionary(lang)
+  const q = parseString(rawSearchParams.q)
+  const area = parseString(rawSearchParams.area)
+  const appName = dict.common?.appName ?? "Ashepashe"
+  const searchTitle = dict.search?.title ?? "Search Accommodations"
+
+  const queryLabel = q || area
+  const title = queryLabel
+    ? `${queryLabel} | ${searchTitle} | ${appName}`
+    : `${searchTitle} | ${appName}`
+
+  return {
+    title,
+    description: dict.search?.placeholder ?? "Search student accommodation and rooms by area or university",
+  }
 }
 
 async function SearchContent({

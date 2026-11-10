@@ -255,7 +255,7 @@ export function FeedContainer({
             )}
             <span>{dict?.feed?.nearMe ?? "Near Me"}</span>
             {userLocation && (
-              <span className="text-[10px] bg-primary-foreground/20 px-1.5 py-0.5 rounded-full font-semibold">
+              <span className="text-xs bg-primary-foreground/20 px-1.5 py-0.5 rounded-full font-semibold">
                 3 km
               </span>
             )}

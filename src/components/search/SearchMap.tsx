@@ -210,7 +210,7 @@ export default function SearchMap({
                       <span className="font-bold text-sm text-foreground">
                         ৳{listing.monthlyRent.toLocaleString()}
                       </span>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {dict?.listing?.perMonth ?? "/ month"}
                       </span>
                     </div>
@@ -219,8 +219,8 @@ export default function SearchMap({
                       {listing.title}
                     </h4>
 
-                    <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border">
-                      <span className="truncate max-w-[120px]">{listing.area}</span>
+                    <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border">
+                      <span className="truncate max-w-28">{listing.area}</span>
                       {listing.distanceKm !== undefined && (
                         <span className="text-primary font-medium">
                           {listing.distanceKm.toFixed(1)} km

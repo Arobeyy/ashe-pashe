@@ -203,7 +203,7 @@ export function SavedListingsContainer({
               variant="outline"
               size="sm"
               onClick={() => setOnlyAvailable(false)}
-              className="mt-3 text-xs"
+              className="mt-3 text-xs min-h-11 px-4"
             >
               {dict?.saved?.filterAll ?? "Show all saved"}
             </Button>

@@ -149,7 +149,7 @@ export function FilterControls({
                     type="button"
                     onClick={() => onChange({ ...filters, radius: r })}
                     className={cn(
-                      "min-h-[32px] px-2.5 rounded-md text-xs font-medium transition-colors border",
+                      "min-h-8 px-2.5 rounded-md text-xs font-medium transition-colors border",
                       isSelected
                         ? "bg-primary text-primary-foreground border-primary"
                         : "bg-background text-foreground border-border hover:bg-muted",
@@ -179,7 +179,7 @@ export function FilterControls({
             type="button"
             onClick={() => onChange({ ...filters, type: undefined })}
             className={cn(
-              "min-h-[40px] px-3.5 rounded-lg text-xs font-medium transition-colors border",
+              "min-h-10 px-3.5 rounded-lg text-xs font-medium transition-colors border",
               !filters.type
                 ? "bg-primary text-primary-foreground border-primary"
                 : "bg-card text-foreground border-border hover:bg-muted",
@@ -200,7 +200,7 @@ export function FilterControls({
                   })
                 }
                 className={cn(
-                  "min-h-[40px] px-3.5 rounded-lg text-xs font-medium transition-colors border",
+                  "min-h-10 px-3.5 rounded-lg text-xs font-medium transition-colors border",
                   isSelected
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-card text-foreground border-border hover:bg-muted",
@@ -221,7 +221,7 @@ export function FilterControls({
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <span className="text-[11px] text-muted-foreground block mb-1">
+            <span className="text-xs text-muted-foreground block mb-1">
               {dict?.search?.minRent ?? "Min Rent"}
             </span>
             <Input
@@ -233,7 +233,7 @@ export function FilterControls({
             />
           </div>
           <div>
-            <span className="text-[11px] text-muted-foreground block mb-1">
+            <span className="text-xs text-muted-foreground block mb-1">
               {dict?.search?.maxRent ?? "Max Rent"}
             </span>
             <Input
@@ -261,7 +261,7 @@ export function FilterControls({
                 type="button"
                 onClick={() => handlePricePreset(preset.min, preset.max)}
                 className={cn(
-                  "min-h-[34px] px-2.5 py-1 rounded-md text-xs font-medium transition-colors border text-center truncate",
+                  "min-h-9 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border text-center truncate",
                   isSelected
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground",
@@ -296,7 +296,7 @@ export function FilterControls({
                   })
                 }
                 className={cn(
-                  "min-h-[40px] px-3.5 rounded-lg text-xs font-medium transition-colors border",
+                  "min-h-10 px-3.5 rounded-lg text-xs font-medium transition-colors border",
                   isSelected
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-card text-foreground border-border hover:bg-muted",
@@ -331,7 +331,7 @@ export function FilterControls({
                   })
                 }
                 className={cn(
-                  "min-h-[40px] px-3.5 rounded-lg text-xs font-medium transition-colors border",
+                  "min-h-10 px-3.5 rounded-lg text-xs font-medium transition-colors border",
                   isSelected
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-card text-foreground border-border hover:bg-muted",
@@ -351,7 +351,7 @@ export function FilterControls({
             type="button"
             variant="outline"
             onClick={onReset}
-            className="flex-1 min-h-[44px] gap-2 text-xs"
+            className="flex-1 min-h-11 gap-2 text-xs"
           >
             <RotateCcw className="size-3.5" />
             <span>{dict?.search?.reset ?? "Reset Filters"}</span>
@@ -361,7 +361,7 @@ export function FilterControls({
           <Button
             type="button"
             onClick={onCloseSheet}
-            className="flex-1 min-h-[44px] text-xs font-medium"
+            className="flex-1 min-h-11 text-xs font-medium"
           >
             {dict?.search?.apply ?? "Apply Filters"}
           </Button>
