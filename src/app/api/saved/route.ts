@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server"
+import { NextResponse, connection, type NextRequest } from "next/server"
 import { getSession } from "@/lib/auth"
 import { getSavedListingIds, getSavedListings, toggleSaveListing } from "@/lib/saved"
 import type { ApiResponse, ListingCard } from "@/types"
@@ -41,6 +41,7 @@ export async function POST(
 export async function GET(
   request: NextRequest,
 ): Promise<NextResponse<ApiResponse<ListingCard[] | string[]>>> {
+  await connection()
   try {
     const session = await getSession(request)
     if (!session) {
