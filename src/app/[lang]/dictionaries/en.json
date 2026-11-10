@@ -337,5 +337,92 @@
     "undo": "Undo",
     "filterAll": "All",
     "filterAvailable": "Available Only"
+  },
+  "profile": {
+    "title": "User Profile",
+    "editProfile": "Edit Profile",
+    "messageHost": "Message Host",
+    "shareProfile": "Share Profile",
+    "linkCopied": "Profile link copied to clipboard",
+    "tabs": {
+      "overview": "Overview",
+      "listings": "Listings",
+      "saved": "Saved",
+      "activity": "Activity"
+    },
+    "about": {
+      "title": "About Me",
+      "noBio": "No bio written yet.",
+      "location": "Location",
+      "phone": "Phone",
+      "phoneHidden": "Visible to verified users only",
+      "phoneNotProvided": "Not provided",
+      "occupation": "Occupation",
+      "education": "Education",
+      "notSpecified": "Not specified",
+      "email": "Email",
+      "joined": "Joined",
+      "interests": "Interests & Hobbies",
+      "noInterests": "No interests selected yet."
+    },
+    "listings": {
+      "title": "Accommodations",
+      "activeListings": "Active Listings",
+      "emptyTitle": "No listings yet",
+      "emptyDesc": "This user hasn't posted any accommodations yet.",
+      "ownerEmptyDesc": "You haven't posted any accommodations yet. Share your space with students nearby!",
+      "postListingCTA": "Post a Listing"
+    },
+    "saved": {
+      "title": "Saved Listings",
+      "emptyTitle": "No saved listings",
+      "emptyDesc": "You haven't bookmarked any accommodations yet.",
+      "exploreCTA": "Explore Feed"
+    },
+    "edit": {
+      "title": "Edit Profile",
+      "subtitle": "Update your personal details, housing preferences, and public contact info.",
+      "coverPhoto": "Cover Banner Photo",
+      "coverPhotoDesc": "Upload a wide banner photo (recommended: 1200x300)",
+      "avatarPhoto": "Profile Avatar",
+      "avatarPhotoDesc": "Upload a square headshot photo",
+      "uploadButton": "Upload Image",
+      "uploading": "Uploading...",
+      "removeImage": "Remove",
+      "pasteUrl": "Or paste image URL",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Enter your full name",
+      "phone": "Phone Number",
+      "phonePlaceholder": "017XXXXXXXX",
+      "phoneHelp": "Used for direct tenant/host contact when enabled below",
+      "occupation": "Occupation",
+      "selectOccupation": "Select occupation",
+      "occupations": {
+        "student": "Student",
+        "jobHolder": "Job Holder",
+        "landlord": "Landlord / House Owner",
+        "freelancer": "Freelancer",
+        "other": "Other"
+      },
+      "education": "College / University / Degree",
+      "educationPlaceholder": "e.g. University of Dhaka, CSE",
+      "location": "Current Area / City",
+      "locationPlaceholder": "e.g. Mirpur-10, Dhaka",
+      "bio": "About Me / Bio",
+      "bioPlaceholder": "Write a brief description about yourself, your habits, or what you're looking for...",
+      "interests": "Interests & Hobbies",
+      "interestsSubtitle": "Select preset tags or add custom tags to connect with compatible roommates",
+      "customInterestPlaceholder": "Add custom interest (e.g. Badminton, Cooking)...",
+      "addInterest": "Add",
+      "privacySection": "Contact & Privacy Settings",
+      "showContactInfoLabel": "Display direct phone number on public profile and listings",
+      "showContactInfoHelp": "When enabled, signed-in users can view your phone number and contact you directly. If turned off, seekers must message you via chat.",
+      "saveChanges": "Save Changes",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "backToProfile": "Back to Profile",
+      "successMessage": "Profile updated successfully!",
+      "errorMessage": "Failed to update profile. Please check the fields and try again."
+    }
   }
 }
