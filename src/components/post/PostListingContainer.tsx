@@ -533,7 +533,6 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
                 )}
               </div>
             ) : (
-              {/* Single page all-in-one view */}
               <div className="flex flex-col gap-10">
                 <section className="flex flex-col gap-3">
                   <h3 className="text-sm font-bold text-primary flex items-center gap-1.5 uppercase tracking-wider">
