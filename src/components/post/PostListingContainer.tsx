@@ -285,7 +285,7 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
     <div className="min-h-screen bg-background pb-28 md:pb-16 text-foreground">
       {/* Top Header */}
       <div className="border-b border-border bg-card/60 backdrop-blur-sm sticky top-0 z-30">
-        <div className="max-w-4xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-3 sm:py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link
               href={`/${lang}`}
@@ -333,7 +333,7 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 pt-4 sm:pt-6">
+      <div className="w-full max-w-5xl xl:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 pt-4 sm:pt-6">
         {/* Step Stepper Indicator (shown in wizard mode) */}
         {viewMode === "wizard" && (
           <div className="mb-6">
@@ -707,7 +707,7 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
 
       {/* Mobile Fixed Bottom Action Bar */}
       <div className="md:hidden fixed bottom-16 inset-x-0 z-20 border-t border-border bg-card/95 backdrop-blur-md px-4 py-3 shadow-lg">
-        <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
+        <div className="flex items-center justify-between gap-3 w-full">
           {viewMode === "wizard" && currentStep > 1 && (
             <Button
               type="button"

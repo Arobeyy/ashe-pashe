@@ -4,7 +4,7 @@ import { FeedSkeleton } from "@/components/feed/FeedSkeleton"
 export default function FeedLoading() {
   return (
     <div className="flex flex-col flex-1 bg-background font-sans">
-      <div className="max-w-7xl mx-auto px-4 py-6 md:py-8 w-full space-y-6 pb-20 md:pb-12">
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-6 md:py-8 space-y-6 pb-20 md:pb-12">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-2">
             <div className="h-8 w-48 bg-muted rounded-lg animate-pulse" />

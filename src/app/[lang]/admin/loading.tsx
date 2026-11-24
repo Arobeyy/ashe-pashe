@@ -1,7 +1,7 @@
 // Renders loading skeleton for admin moderation dashboard
 export default function AdminLoading() {
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 md:py-8 space-y-6 pb-24 md:pb-12 animate-pulse">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-6 md:py-8 space-y-6 pb-24 md:pb-12 animate-pulse">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border pb-5">
         <div className="space-y-2">
           <div className="h-8 w-52 rounded-lg bg-muted" />

@@ -4,7 +4,7 @@ import { FeedSkeleton } from "@/components/feed/FeedSkeleton"
 export default function ProfileLoading() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 md:py-8 space-y-6 pb-20 md:pb-12">
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-6 md:py-8 space-y-6 pb-20 md:pb-12">
         <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-xs animate-pulse">
           <div className="h-32 sm:h-44 w-full bg-muted" />
 

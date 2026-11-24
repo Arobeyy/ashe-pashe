@@ -207,7 +207,7 @@ export function FeedContainer({
   }
 
   return (
-    <div className="flex-1 w-full max-w-7xl mx-auto px-4 pt-6 pb-20 md:px-6 md:py-8 space-y-6">
+    <div className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 pt-6 pb-20 md:py-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
         <div>
           <div className="flex items-center gap-2">
@@ -405,8 +405,8 @@ export function FeedContainer({
         <div
           className={cn(
             viewMode === "feed"
-              ? "flex flex-col max-w-2xl mx-auto space-y-6 w-full"
-              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full",
+              ? "flex flex-col max-w-3xl mx-auto space-y-6 w-full"
+              : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 w-full",
           )}
         >
           {listings.map((listing) => (

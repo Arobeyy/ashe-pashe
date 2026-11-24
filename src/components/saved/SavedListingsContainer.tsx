@@ -111,7 +111,7 @@ export function SavedListingsContainer({
   }
 
   return (
-    <div className="flex flex-col flex-1 max-w-7xl mx-auto px-4 py-6 md:py-8 w-full pb-20 md:pb-8">
+    <div className="flex flex-col flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-6 md:py-8 pb-20 md:pb-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
@@ -212,8 +212,8 @@ export function SavedListingsContainer({
           <div
             className={cn(
               viewMode === "feed"
-                ? "flex flex-col max-w-2xl mx-auto space-y-6 w-full"
-                : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full",
+                ? "flex flex-col max-w-3xl mx-auto space-y-6 w-full"
+                : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 w-full",
             )}
           >
             {displayedListings.map((listing) => (

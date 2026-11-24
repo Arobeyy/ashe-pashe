@@ -228,6 +228,22 @@ This document tracks design, UX, and architectural decisions requiring user/stak
 
 ---
 
+### DEC-018: Full-Width (Fluid / Edge-to-Edge) Responsive Layout Adoption
+* **Phase:** Global Layout & UX Refinement
+* **Context:** Migrating from restrictive boxed containers (`max-w-7xl`, `max-w-6xl`, `max-w-5xl`) to a modern Full-Width Fluid (Edge-to-Edge) responsive layout.
+* **Decisions Implemented:**
+  * **Full-Width App Shell:** Main view container expands edge-to-edge (`w-full`) with progressive responsive padding (`px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12`), eliminating artificial empty gutters on large monitors.
+  * **Fluid Multi-Column Grids:** Listing cards on Feed, Search (without map), Saved, and Profile dynamically expand across viewports: `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5`.
+  * **Search Page Split:** Dynamic split with cards grid (`lg:grid-cols-2 2xl:grid-cols-3`) and sticky map (`w-96 lg:w-2/5 xl:w-5/12 2xl:w-1/3`), expanding to 5 columns when the map is toggled off.
+  * **Listing Detail Page:** 12-column fluid grid (`lg:col-span-7 xl:col-span-8` content, `lg:col-span-5 xl:col-span-4` sticky booking card).
+  * **Admin Moderation & Tables:** Full-width fluid data tables and report queues eliminating cramped column truncation.
+  * **Form & Content Ergonomics:** Forms and reading content (e.g. bio, empty states) retain generous maximum widths for comfortable readability while sitting in fluid page containers.
+* **Status:** `✅ Decided`
+* **Choice:** Full adoption of responsive fluid edge-to-edge layout across all routes.
+* **Rationale:** Makes full use of available screen real estate on modern desktop and ultra-wide displays while ensuring a clean, touch-friendly edge-to-edge experience on mobile devices.
+
+---
+
 ## 🟢 Previously Decided
 
 | ID | Topic | Decision | Date |

@@ -58,7 +58,7 @@ export default async function Home({
     <div className="flex flex-col flex-1 bg-background font-sans">
       <Suspense
         fallback={
-          <div className="max-w-7xl mx-auto px-4 py-8 w-full">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-8">
             <FeedSkeleton />
           </div>
         }

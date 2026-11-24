@@ -38,7 +38,7 @@ export default async function EditProfilePage({ params }: EditProfilePageProps) 
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 md:py-8 pb-24 md:pb-12">
+      <div className="w-full max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-6 md:py-8 pb-24 md:pb-12">
         <ProfileEditForm user={user} lang={lang} dict={dict} />
       </div>
     </div>

@@ -164,7 +164,7 @@ export function ListingDetailContainer({
   )
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 md:pb-12 space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-6 pb-28 md:pb-12 space-y-6">
       {/* Top Back Navigation Bar */}
       <div className="flex items-center justify-between gap-4">
         <Link
@@ -221,9 +221,9 @@ export function ListingDetailContainer({
       </div>
 
       {/* Main Responsive Grid Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Columns: Media, Header, Details, Map, Comments */}
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        {/* Left Columns: Media, Header, Details, Map, Comments */}
+        <div className="lg:col-span-7 xl:col-span-8 space-y-6">
           {/* Header: Title, Area, Status Badges */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -288,8 +288,8 @@ export function ListingDetailContainer({
           />
         </div>
 
-        {/* Right 1 Column: Sticky Desktop Pricing Card & Owner Info */}
-        <div className="lg:col-span-1 space-y-5">
+        {/* Right Columns: Sticky Desktop Pricing Card & Owner Info */}
+        <div className="lg:col-span-5 xl:col-span-4 space-y-5">
           <div className="lg:sticky lg:top-20 space-y-5">
             {/* Rent Pricing Card */}
             <div className="p-6 rounded-2xl border border-border bg-card shadow-xs space-y-5">

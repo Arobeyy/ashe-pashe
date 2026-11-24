@@ -337,7 +337,7 @@ export function SearchContainer({
   return (
     <div
       ref={dropdownContainerRef}
-      className="flex-1 w-full max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-6 flex flex-col gap-4 pb-20 md:pb-6"
+      className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-4 md:py-6 flex flex-col gap-4 pb-20 md:pb-6"
     >
       {/* Wireframe Desktop & Mobile Top Bar */}
       <div className="flex items-center gap-3 w-full">
@@ -760,7 +760,7 @@ export function SearchContainer({
             <div
               className={cn(
                 "grid grid-cols-1 gap-4",
-                showDesktopMap ? "lg:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+                showDesktopMap ? "md:grid-cols-2 2xl:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5",
               )}
             >
               {listings.map((listing) => (
@@ -808,7 +808,7 @@ export function SearchContainer({
 
         {/* Desktop Sticky Interactive Map Panel matching wireframe */}
         {showDesktopMap && (
-          <div className="hidden lg:block w-96 xl:w-2/5 shrink-0 sticky top-20 self-start h-[calc(100vh-8.5rem)] rounded-2xl border border-border overflow-hidden shadow-xs">
+          <div className="hidden lg:block w-96 lg:w-2/5 xl:w-5/12 2xl:w-1/3 shrink-0 sticky top-20 self-start h-[calc(100vh-8.5rem)] rounded-2xl border border-border overflow-hidden shadow-xs">
             <SearchMap
               center={mapCenter}
               radiusKm={filters.radius}
