@@ -211,6 +211,23 @@ This document tracks design, UX, and architectural decisions requiring user/stak
 
 ---
 
+### DEC-017: Search Page Wireframe Remodeling & Accommodation Posting Controls
+* **Phase:** Search & Post Flow Remodeling
+* **Wireframe Reference:** [`docs/wireframes/search page desktop view.png`](file:///home/arobey/ashe-pashe/docs/wireframes/search%20page%20desktop%20view.png), [`docs/wireframes/search page mobile view.png`](file:///home/arobey/ashe-pashe/docs/wireframes/search%20page%20mobile%20view.png)
+* **Context:** Aligning the Search and Post an Accommodation flows with client wireframes and privacy guidelines.
+* **Decisions Implemented:**
+  * **Search Page Desktop Layout:** Replaced vertical sidebar with top search bar (search input, Sort: Newest ⌵, Show/Hide Map) + horizontal filter bar (Pinned Location card with clickable clear, Radius [ 2 ] km input, Type ⌵, Price ⌵, Gender ⌵, Tenant ⌵ dropdown pills). Left 2-column cards grid, right sticky Leaflet map.
+  * **Search Page Mobile Layout:** Mobile search bar with filter sheet button, horizontal scrollable filter pills, and a floating centered pill toggle ("Map View" ↔ "List View"). In Map View, full-screen map with floating selected accommodation preview card at bottom above tab bar.
+  * **Interactive Listing Cards:** Entire card body (photo, title, rent, card container) navigates to listing detail page `/[lang]/listings/[id]`, stopping propagation for interactive save/action buttons.
+  * **Dynamic Save Count:** Save bookmark button displays real-time `savedCount` that increments/decrements immediately with optimistic feedback and server sync.
+  * **Nearby Area Privacy Guard:** If poster selects "Nearby Area" (`locationPrecision === "APPROXIMATE"`), exact pin toggle is disabled/hidden on public detail view; an off-centered circle (~260m) with privacy explanation note is rendered.
+  * **Post Accommodation Form Refinements:** Upload photos from user device only (no URL input); integer rent input without spinners; removed price preset buttons and smart suggestions chips; Step 3 fields default to blank with `e.g.` placeholders.
+* **Status:** `✅ Decided`
+* **Choice:** Full implementation matching hand-drawn wireframes and privacy rules.
+* **Rationale:** Maximizes search efficiency, eliminates visual clutter, aligns exactly with client wireframes, and protects poster privacy.
+
+---
+
 ## 🟢 Previously Decided
 
 | ID | Topic | Decision | Date |

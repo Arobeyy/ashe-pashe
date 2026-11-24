@@ -39,8 +39,10 @@ export default function ListingLocationMap({
   dict,
   locationPrecision = "APPROXIMATE",
 }: ListingLocationMapProps) {
+  // If host chose APPROXIMATE while posting, no exact pin option is provided to viewers
+  const isApproximateOnly = locationPrecision === "APPROXIMATE"
   const [activeMode, setActiveMode] = React.useState<"APPROXIMATE" | "EXACT">(
-    locationPrecision === "EXACT" ? "EXACT" : "APPROXIMATE",
+    isApproximateOnly ? "APPROXIMATE" : "EXACT",
   )
   const mapContainerRef = React.useRef<HTMLDivElement>(null)
   const mapInstanceRef = React.useRef<L.Map | null>(null)
@@ -53,7 +55,9 @@ export default function ListingLocationMap({
     [latitude, longitude],
   )
 
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`
+  const googleMapsUrl = isApproximateOnly
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(area + ", Dhaka")}`
+    : `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`
 
   // Initialize Leaflet map safely once on mount
   React.useEffect(() => {
@@ -135,35 +139,42 @@ export default function ListingLocationMap({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* DEC-009: User toggle between exact pin and nearby area radius circle */}
-          <div className="flex items-center rounded-xl bg-muted p-1 border border-border/60">
-            <button
-              type="button"
-              onClick={() => setActiveMode("APPROXIMATE")}
-              className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all",
-                activeMode === "APPROXIMATE"
-                  ? "bg-card text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
+          {/* If host chose APPROXIMATE, no exact pin option is provided */}
+          {isApproximateOnly ? (
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-muted text-foreground border border-border/60">
               <CircleDot className="size-3.5 text-primary" />
               <span>{dict.listing.nearbyArea ?? "Nearby Area"}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveMode("EXACT")}
-              className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all",
-                activeMode === "EXACT"
-                  ? "bg-card text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <Compass className="size-3.5 text-primary" />
-              <span>{dict.listing.exactLocation ?? "Exact Pin"}</span>
-            </button>
-          </div>
+            </div>
+          ) : (
+            <div className="flex items-center rounded-xl bg-muted p-1 border border-border/60">
+              <button
+                type="button"
+                onClick={() => setActiveMode("APPROXIMATE")}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all",
+                  activeMode === "APPROXIMATE"
+                    ? "bg-card text-foreground shadow-xs"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <CircleDot className="size-3.5 text-primary" />
+                <span>{dict.listing.nearbyArea ?? "Nearby Area"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveMode("EXACT")}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all",
+                  activeMode === "EXACT"
+                    ? "bg-card text-foreground shadow-xs"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <Compass className="size-3.5 text-primary" />
+                <span>{dict.listing.exactLocation ?? "Exact Pin"}</span>
+              </button>
+            </div>
+          )}
 
           <a
             href={googleMapsUrl}

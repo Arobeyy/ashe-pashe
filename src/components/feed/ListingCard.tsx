@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 import {
   MapPin,
   Calendar,
@@ -75,6 +76,7 @@ export function ListingCard({
   viewMode = "grid",
   onSaveToggle,
 }: ListingCardProps) {
+  const router = useRouter()
   const [isFlatInfoOpen, setIsFlatInfoOpen] = React.useState(false)
   const [isSaved, setIsSaved] = React.useState(Boolean(listing.isSaved))
   const [savedCount, setSavedCount] = React.useState(listing.savedCount ?? 0)
@@ -132,7 +134,10 @@ export function ListingCard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ listingId: listing.id }),
       })
-      if (!res.ok) {
+      const json = await res.json()
+      if (res.ok && json.data && typeof json.data.savedCount === "number") {
+        setSavedCount(json.data.savedCount)
+      } else if (!res.ok) {
         setIsSaved(!nextSaved)
         setSavedCount((prev) => (!nextSaved ? prev + 1 : Math.max(0, prev - 1)))
       }
@@ -158,7 +163,16 @@ export function ListingCard({
   const isAvailable = listing.availabilityStatus === "AVAILABLE"
 
   return (
-    <article className="group flex flex-col rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-shadow hover:shadow-md overflow-hidden">
+    <article
+      onClick={(e) => {
+        const target = e.target as HTMLElement
+        if (target.closest("button, a, input, select, textarea, [role='button'], [data-prevent-card-click]")) {
+          return
+        }
+        router.push(detailUrl)
+      }}
+      className="group flex flex-col rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-shadow hover:shadow-md overflow-hidden cursor-pointer"
+    >
       <header className="flex items-center justify-between px-4 py-3 border-b border-border/50 gap-3">
         <Link
           href={`/${lang}/profile/${listing.ownerId}`}
@@ -258,6 +272,30 @@ export function ListingCard({
       </header>
 
       <div className="relative aspect-video w-full bg-muted overflow-hidden select-none">
+        {/* Wireframe top-right bookmark button */}
+        <div className="absolute top-2.5 right-2.5 z-10" data-prevent-card-click>
+          <ActionGate returnUrl={detailUrl}>
+            <button
+              type="button"
+              onClick={handleSave}
+              title={
+                isSaved
+                  ? dict?.listing?.saved ?? "Saved"
+                  : dict?.listing?.save ?? "Save"
+              }
+              className={cn(
+                "flex items-center gap-1 px-2.5 py-1.5 rounded-full backdrop-blur-md shadow-xs transition-transform duration-150 active:scale-95 cursor-pointer",
+                isSaved
+                  ? "bg-primary text-primary-foreground font-semibold"
+                  : "bg-background/85 text-foreground hover:bg-background hover:scale-105",
+              )}
+            >
+              <Bookmark className={cn("size-3.5", isSaved && "fill-current")} />
+              {savedCount > 0 && <span className="text-xs font-semibold">{savedCount}</span>}
+            </button>
+          </ActionGate>
+        </div>
+
         {hasPhotos ? (
           <>
             <Link href={detailUrl} className="block relative w-full h-full">
@@ -474,7 +512,7 @@ export function ListingCard({
                     : dict?.listing?.save ?? "Save"
                 }
                 className={cn(
-                  "flex size-8 items-center justify-center rounded-md transition-colors",
+                  "flex items-center gap-1.5 h-8 px-2.5 rounded-md transition-colors",
                   isSaved
                     ? "text-primary hover:bg-primary/10"
                     : "text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -483,6 +521,9 @@ export function ListingCard({
                 <Bookmark
                   className={cn("size-4", isSaved && "fill-current text-primary")}
                 />
+                {savedCount > 0 && (
+                  <span className="text-xs font-semibold">{savedCount}</span>
+                )}
               </button>
             </ActionGate>
           </div>

@@ -33,22 +33,6 @@ type PostStepLocationProps = {
   errors?: Record<string, string>
 }
 
-const COMMON_AREAS = [
-  "Dhanmondi",
-  "Mirpur",
-  "Banani",
-  "Gulshan",
-  "Uttara",
-  "Bashundhara R/A",
-  "Mohakhali",
-  "Farmgate",
-  "Badda",
-  "Khilgaon",
-  "Lalmatia",
-  "Panthapath",
-  "Nilkhet",
-]
-
 export function PostStepLocation({
   area,
   setArea,
@@ -64,12 +48,9 @@ export function PostStepLocation({
   lang = "en",
   errors = {},
 }: PostStepLocationProps) {
-  const handleMapChange = (lat: number, lng: number, suggestedArea?: string) => {
+  const handleMapChange = (lat: number, lng: number) => {
     setLatitude(lat)
     setLongitude(lng)
-    if (suggestedArea && !area) {
-      setArea(suggestedArea)
-    }
   }
 
   return (
@@ -88,20 +69,6 @@ export function PostStepLocation({
             className={cn("h-11 rounded-lg text-sm", errors.area && "border-destructive")}
           />
           {errors.area && <p className="text-xs text-destructive">{errors.area}</p>}
-
-          {/* Area chips */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            {COMMON_AREAS.slice(0, 6).map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setArea(item)}
-                className="h-6 px-2 rounded text-xs border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-              >
-                {item}
-              </button>
-            ))}
-          </div>
         </div>
 
         <div className="flex flex-col gap-2">

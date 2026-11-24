@@ -61,13 +61,6 @@ const TENANT_OPTIONS: { labelKey: keyof Dictionary["listing"]["tenants"]; value:
   { labelKey: "FAMILY", value: "FAMILY" },
 ]
 
-const PRICE_PRESETS = [
-  { labelKey: "under5k", min: "", max: "5000" },
-  { labelKey: "from5kTo10k", min: "5000", max: "10000" },
-  { labelKey: "from10kTo20k", min: "10000", max: "20000" },
-  { labelKey: "above20k", min: "20000", max: "" },
-]
-
 export function FilterControls({
   filters,
   onChange,
@@ -87,14 +80,6 @@ export function FilterControls({
       filters.tenantType ||
       filters.lat !== undefined,
   )
-
-  const handlePricePreset = (min: string, max: string) => {
-    if (filters.minRent === min && filters.maxRent === max) {
-      onChange({ ...filters, minRent: "", maxRent: "" })
-    } else {
-      onChange({ ...filters, minRent: min, maxRent: max })
-    }
-  }
 
   const handleClearLocation = () => {
     onChange({
@@ -225,11 +210,13 @@ export function FilterControls({
               {dict?.search?.minRent ?? "Min Rent"}
             </span>
             <Input
-              type="number"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               placeholder="0"
               value={filters.minRent}
-              onChange={(e) => onChange({ ...filters, minRent: e.target.value })}
-              className="h-10 text-sm bg-card"
+              onChange={(e) => onChange({ ...filters, minRent: e.target.value.replace(/\D/g, "") })}
+              className="h-10 text-sm bg-card [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
           <div>
@@ -237,40 +224,15 @@ export function FilterControls({
               {dict?.search?.maxRent ?? "Max Rent"}
             </span>
             <Input
-              type="number"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               placeholder="50000"
               value={filters.maxRent}
-              onChange={(e) => onChange({ ...filters, maxRent: e.target.value })}
-              className="h-10 text-sm bg-card"
+              onChange={(e) => onChange({ ...filters, maxRent: e.target.value.replace(/\D/g, "") })}
+              className="h-10 text-sm bg-card [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
-        </div>
-
-        {/* Quick price presets */}
-        <div className="grid grid-cols-2 gap-1.5 pt-1">
-          {PRICE_PRESETS.map((preset) => {
-            const isSelected =
-              filters.minRent === preset.min && filters.maxRent === preset.max
-            const label =
-              (dict?.search as Record<string, string>)?.[preset.labelKey] ??
-              preset.labelKey
-
-            return (
-              <button
-                key={preset.labelKey}
-                type="button"
-                onClick={() => handlePricePreset(preset.min, preset.max)}
-                className={cn(
-                  "min-h-9 px-2.5 py-1 rounded-md text-xs font-medium transition-colors border text-center truncate",
-                  isSelected
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground",
-                )}
-              >
-                {label}
-              </button>
-            )
-          })}
         </div>
       </div>
 

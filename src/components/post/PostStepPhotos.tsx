@@ -7,14 +7,12 @@ import {
   X,
   ArrowLeft,
   ArrowRight,
-  Plus,
   Loader2,
   Image as ImageIcon,
   CheckCircle2,
   AlertCircle,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
@@ -32,7 +30,6 @@ export function PostStepPhotos({
 }: PostStepPhotosProps) {
   const [isUploading, setIsUploading] = React.useState(false)
   const [uploadError, setUploadError] = React.useState<string | null>(null)
-  const [urlInput, setUrlInput] = React.useState("")
   const [isDragging, setIsDragging] = React.useState(false)
   const fileInputRef = React.useRef<HTMLInputElement>(null)
 
@@ -67,16 +64,6 @@ export function PostStepPhotos({
         fileInputRef.current.value = ""
       }
     }
-  }
-
-  const handleAddUrl = (e: React.FormEvent) => {
-    e.preventDefault()
-    const trimmed = urlInput.trim()
-    if (!trimmed) return
-    if (!photos.includes(trimmed)) {
-      setPhotos((prev) => [...prev, trimmed])
-    }
-    setUrlInput("")
   }
 
   const handleRemove = (index: number) => {
@@ -170,26 +157,6 @@ export function PostStepPhotos({
           <span>{uploadError}</span>
         </div>
       )}
-
-      {/* URL Input Fallback */}
-      <form onSubmit={handleAddUrl} className="flex items-center gap-2 max-w-md">
-        <Input
-          type="url"
-          value={urlInput}
-          onChange={(e) => setUrlInput(e.target.value)}
-          placeholder={dict?.post?.addByUrl ?? "Or paste an image URL..."}
-          className="h-10 text-xs rounded-lg"
-        />
-        <Button
-          type="submit"
-          variant="outline"
-          size="sm"
-          className="h-10 text-xs rounded-lg gap-1 shrink-0"
-        >
-          <Plus className="size-3.5" />
-          {dict?.post?.addUrl ?? "Add URL"}
-        </Button>
-      </form>
 
       {/* Photos Grid & Management */}
       {photos.length > 0 ? (

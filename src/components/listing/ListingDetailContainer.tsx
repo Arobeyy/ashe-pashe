@@ -132,7 +132,9 @@ export function ListingDetailContainer({
         body: JSON.stringify({ listingId: listing.id }),
       })
       const data = await res.json()
-      if (!data.success) {
+      if (data.success && data.data && typeof data.data.savedCount === "number") {
+        setSavedCount(data.data.savedCount)
+      } else if (!data.success) {
         setIsSaved(!nextSaved)
         setSavedCount((prev) => (nextSaved ? Math.max(0, prev - 1) : prev + 1))
       }

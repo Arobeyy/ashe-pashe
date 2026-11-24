@@ -34,8 +34,8 @@ type PostStepReviewProps = {
   latitude: number
   longitude: number
   locationPrecision: "APPROXIMATE" | "EXACT"
-  genderPreference: GenderPreference
-  tenantType: TenantType
+  genderPreference: GenderPreference | ""
+  tenantType: TenantType | ""
   facilities: string[]
   totalRooms: string
   totalWashrooms: string

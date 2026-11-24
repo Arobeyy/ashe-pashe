@@ -68,13 +68,9 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
   const [longitude, setLongitude] = React.useState(90.3742)
   const [locationPrecision, setLocationPrecision] = React.useState<"APPROXIMATE" | "EXACT">("APPROXIMATE")
 
-  const [genderPreference, setGenderPreference] = React.useState<GenderPreference>("ANY")
-  const [tenantType, setTenantType] = React.useState<TenantType>("BACHELOR")
-  const [facilities, setFacilities] = React.useState<string[]>([
-    "WiFi",
-    "Attached Washroom",
-    "Kitchen Access",
-  ])
+  const [genderPreference, setGenderPreference] = React.useState<GenderPreference | "">("")
+  const [tenantType, setTenantType] = React.useState<TenantType | "">("")
+  const [facilities, setFacilities] = React.useState<string[]>([])
   const [totalRooms, setTotalRooms] = React.useState("")
   const [totalWashrooms, setTotalWashrooms] = React.useState("")
   const [balconies, setBalconies] = React.useState("")
@@ -240,8 +236,8 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
         longitude,
         locationPrecision,
         accommodationType,
-        genderPreference,
-        tenantType,
+        genderPreference: (genderPreference || "ANY") as GenderPreference,
+        tenantType: (tenantType || "ANY") as TenantType,
         facilities,
         totalRooms: totalRooms ? Number(totalRooms) : null,
         totalWashrooms: totalWashrooms ? Number(totalWashrooms) : null,

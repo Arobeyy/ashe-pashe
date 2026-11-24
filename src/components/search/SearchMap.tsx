@@ -17,6 +17,8 @@ type SearchMapProps = {
   lang: string
   dict: Dictionary
   hoveredListingId?: string | null
+  selectedListingId?: string | null
+  onSelectListing?: (listing: ListingCardType) => void
   className?: string
 }
 
@@ -27,34 +29,34 @@ const createCenterIcon = () =>
   L.divIcon({
     className: "custom-map-center-pin",
     html: `
-      <div style="position: relative; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: grab;">
-        <span style="position: absolute; width: 100%; height: 100%; border-radius: 9999px; background-color: var(--primary); opacity: 0.3; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></span>
-        <div style="position: relative; width: 20px; height: 20px; border-radius: 9999px; background-color: var(--primary); border: 3px solid white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center;">
-          <div style="width: 6px; height: 6px; border-radius: 9999px; background-color: white;"></div>
+      <div style="position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: grab;">
+        <span style="position: absolute; width: 100%; height: 100%; border-radius: 9999px; background-color: #ef4444; opacity: 0.3; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></span>
+        <div style="position: relative; width: 24px; height: 24px; border-radius: 9999px; background-color: #ef4444; border: 3px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+          <div style="width: 7px; height: 7px; border-radius: 9999px; background-color: white;"></div>
         </div>
       </div>
     `,
-    iconSize: [32, 32],
-    iconAnchor: [16, 16],
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
   })
 
-const createListingIcon = (price: number, isHovered: boolean) => {
-  const formatted = price >= 1000 ? `৳${(price / 1000).toFixed(price % 1000 === 0 ? 0 : 1)}k` : `৳${price}`
-  const background = isHovered ? "var(--primary)" : "var(--card)"
-  const color = isHovered ? "var(--primary-foreground)" : "var(--card-foreground)"
-  const border = isHovered ? "2px solid var(--primary-foreground)" : "1px solid var(--border)"
-  const scale = isHovered ? "scale(1.15)" : "scale(1)"
-  const zIndex = isHovered ? "999" : "1"
+const createListingIcon = (price: number, isHovered: boolean, isSelected: boolean = false) => {
+  const formatted = `৳${price.toLocaleString()}`
+  const background = isHovered || isSelected ? "var(--primary)" : "var(--card)"
+  const color = isHovered || isSelected ? "var(--primary-foreground)" : "var(--card-foreground)"
+  const border = isHovered || isSelected ? "2px solid var(--primary-foreground)" : "1px solid var(--border)"
+  const scale = isHovered || isSelected ? "scale(1.15)" : "scale(1)"
+  const zIndex = isHovered || isSelected ? "999" : "1"
 
   return L.divIcon({
     className: "custom-listing-pin",
     html: `
-      <div style="background-color: ${background}; color: ${color}; border: ${border}; transform: ${scale}; z-index: ${zIndex}; padding: 3px 8px; border-radius: 9999px; font-weight: 700; font-size: 11px; box-shadow: 0 4px 8px rgba(0,0,0,0.15); transition: all 150ms ease; display: flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer;">
+      <div style="background-color: ${background}; color: ${color}; border: ${border}; transform: ${scale}; z-index: ${zIndex}; padding: 4px 9px; border-radius: 9999px; font-weight: 700; font-size: 11px; box-shadow: 0 4px 8px rgba(0,0,0,0.18); transition: all 150ms ease; display: flex; align-items: center; justify-content: center; white-space: nowrap; cursor: pointer;">
         ${formatted}
       </div>
     `,
-    iconSize: [48, 24],
-    iconAnchor: [24, 12],
+    iconSize: [60, 26],
+    iconAnchor: [30, 13],
   })
 }
 
@@ -85,6 +87,8 @@ export default function SearchMap({
   lang,
   dict,
   hoveredListingId,
+  selectedListingId,
+  onSelectListing,
   className = "",
 }: SearchMapProps) {
   const [isLocating, setIsLocating] = React.useState(false)
@@ -178,6 +182,7 @@ export default function SearchMap({
         {/* Accommodation listing markers */}
         {listings.map((listing) => {
           const isHovered = hoveredListingId === listing.id
+          const isSelected = selectedListingId === listing.id
           const photo = listing.photos && listing.photos.length > 0 ? listing.photos[0].imageUrl : null
           const detailUrl = `/${lang}/listings/${listing.id}`
 
@@ -185,7 +190,10 @@ export default function SearchMap({
             <Marker
               key={listing.id}
               position={[listing.latitude, listing.longitude]}
-              icon={createListingIcon(listing.monthlyRent, isHovered)}
+              icon={createListingIcon(listing.monthlyRent, isHovered, isSelected)}
+              eventHandlers={{
+                click: () => onSelectListing?.(listing),
+              }}
             >
               <Popup>
                 <div className="w-56 overflow-hidden bg-card text-card-foreground">
@@ -242,6 +250,13 @@ export default function SearchMap({
           )
         })}
       </MapContainer>
+
+      {/* Radius indicator badge */}
+      {center && (
+        <div className="absolute top-3 right-14 z-30 pointer-events-none rounded-full bg-background/90 backdrop-blur-md px-3 py-1 text-xs font-semibold text-foreground border border-border shadow-xs">
+          {radiusKm} km radius
+        </div>
+      )}
 
       {/* Floating GPS button */}
       <button

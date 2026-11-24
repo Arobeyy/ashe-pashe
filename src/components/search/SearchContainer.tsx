@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import dynamic from "next/dynamic"
+import Image from "next/image"
 import { useSearchParams, useRouter } from "next/navigation"
 import {
   Search,
@@ -12,9 +13,9 @@ import {
   Loader2,
   X,
   MapPin,
-  Sparkles,
   ArrowUpDown,
-  Compass,
+  Home,
+  Check,
 } from "lucide-react"
 import { ListingCard } from "@/components/feed/ListingCard"
 import { FeedSkeleton } from "@/components/feed/FeedSkeleton"
@@ -66,6 +67,8 @@ type SearchContainerProps = {
   dict: Dictionary
 }
 
+type DropdownKey = "sort" | "type" | "price" | "gender" | "tenant" | null
+
 export function SearchContainer({
   initialListings,
   initialTotal,
@@ -91,25 +94,34 @@ export function SearchContainer({
   const [isLoadingMore, setIsLoadingMore] = React.useState(false)
   const [isLocating, setIsLocating] = React.useState(false)
   const [hoveredListingId, setHoveredListingId] = React.useState<string | null>(null)
-  const [isSortOpen, setIsSortOpen] = React.useState(false)
-  const sortRef = React.useRef<HTMLDivElement>(null)
+  const [selectedListing, setSelectedListing] = React.useState<ListingCardType | null>(
+    initialListings[0] || null,
+  )
 
+  const [activeDropdown, setActiveDropdown] = React.useState<DropdownKey>(null)
+  const [minRentInput, setMinRentInput] = React.useState(initialFilters.minRent || "")
+  const [maxRentInput, setMaxRentInput] = React.useState(initialFilters.maxRent || "")
+
+  const dropdownContainerRef = React.useRef<HTMLDivElement>(null)
   const debounceTimerRef = React.useRef<NodeJS.Timeout | null>(null)
   const isFirstRender = React.useRef(true)
 
   React.useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (sortRef.current && !sortRef.current.contains(event.target as Node)) {
-        setIsSortOpen(false)
+      if (
+        dropdownContainerRef.current &&
+        !dropdownContainerRef.current.contains(event.target as Node)
+      ) {
+        setActiveDropdown(null)
       }
     }
-    if (isSortOpen) {
+    if (activeDropdown) {
       document.addEventListener("mousedown", handleClickOutside)
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside)
     }
-  }, [isSortOpen])
+  }, [activeDropdown])
 
   // Synchronizes filter state to URL query parameters for shareable links
   const syncUrlParams = React.useCallback(
@@ -177,6 +189,7 @@ export function SearchContainer({
             setListings((prev) => [...prev, ...(json.data || [])])
           } else {
             setListings(json.data)
+            setSelectedListing(json.data[0] || null)
           }
           setTotal(json.pagination?.total ?? json.data.length)
           setHasMore(Boolean(json.pagination?.hasMore))
@@ -225,7 +238,7 @@ export function SearchContainer({
 
   const handleSortChange = (newSort: SortOption) => {
     setSort(newSort)
-    setIsSortOpen(false)
+    setActiveDropdown(null)
     applyFilters(filters, newSort, true)
   }
 
@@ -243,7 +256,10 @@ export function SearchContainer({
       tenantType: undefined,
     }
     setFilters(resetState)
+    setMinRentInput("")
+    setMaxRentInput("")
     setSort("newest")
+    setActiveDropdown(null)
     applyFilters(resetState, "newest", true)
   }
 
@@ -276,7 +292,7 @@ export function SearchContainer({
           ...filters,
           lat: pos.coords.latitude,
           lng: pos.coords.longitude,
-          radius: 3,
+          radius: filters.radius || 3,
         })
       },
       () => {
@@ -306,8 +322,8 @@ export function SearchContainer({
   const sortLabels: Record<SortOption, string> = {
     newest: dict?.search?.sortNewest ?? "Newest",
     nearest: dict?.search?.sortNearest ?? "Nearest",
-    lowest_price: dict?.search?.sortLowestPrice ?? "Price: Low to High",
-    highest_price: dict?.search?.sortHighestPrice ?? "Price: High to Low",
+    lowest_price: dict?.search?.sortLowestPrice ?? "Lowest Price",
+    highest_price: dict?.search?.sortHighestPrice ?? "Highest Price",
     available_soonest: dict?.search?.sortAvailableSoonest ?? "Available Soonest",
   }
 
@@ -316,207 +332,411 @@ export function SearchContainer({
       ? [filters.lat, filters.lng]
       : null
 
-  return (
-    <div className="flex-1 w-full max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-6 flex flex-col gap-5 pb-20 md:pb-6">
-      {/* Search Header Bar */}
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <h1 className="font-heading text-xl md:text-2xl font-bold tracking-tight text-foreground">
-              {dict?.search?.title ?? "Search Accommodations"}
-            </h1>
-            <span className="text-xs text-muted-foreground font-medium">
-              ({total})
-            </span>
-          </div>
+  const hasLocation = filters.lat !== undefined && filters.lng !== undefined
 
-          {/* Desktop Map Toggle */}
-          <div className="hidden lg:flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowDesktopMap((prev) => !prev)}
-              className="text-xs gap-1.5 h-8"
+  return (
+    <div
+      ref={dropdownContainerRef}
+      className="flex-1 w-full max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-6 flex flex-col gap-4 pb-20 md:pb-6"
+    >
+      {/* Wireframe Desktop & Mobile Top Bar */}
+      <div className="flex items-center gap-3 w-full">
+        <div className="relative flex-1">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <Input
+            type="text"
+            placeholder={dict?.search?.placeholder ?? "Search area, road, or college..."}
+            value={filters.q}
+            onChange={(e) => handleFilterChange({ ...filters, q: e.target.value })}
+            className="pl-10 pr-10 h-11 bg-card rounded-xl text-sm border-border"
+          />
+          {filters.q && (
+            <button
+              type="button"
+              onClick={() => handleFilterChange({ ...filters, q: "" })}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
             >
-              <MapIcon className="size-3.5" />
-              <span>{showDesktopMap ? "Hide Map" : "Show Map"}</span>
-            </Button>
-          </div>
+              <X className="size-4" />
+            </button>
+          )}
         </div>
 
-        {/* Search Input Bar + Filter Trigger */}
-        <div className="flex items-center gap-2">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder={dict?.search?.placeholder ?? "Search area, road, or college..."}
-              value={filters.q}
-              onChange={(e) => handleFilterChange({ ...filters, q: e.target.value })}
-              className="pl-9 pr-9 h-11 bg-card text-sm"
-            />
-            {filters.q && (
-              <button
-                type="button"
-                onClick={() => handleFilterChange({ ...filters, q: "" })}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              >
-                <X className="size-4" />
-              </button>
-            )}
-          </div>
-
-          {/* Near Me Trigger Button */}
-          <Button
-            type="button"
-            variant={filters.lat !== undefined && filters.lng !== undefined ? "default" : "outline"}
-            onClick={handleNearMe}
-            disabled={isLocating}
-            className="h-11 px-3.5 gap-1.5 shrink-0"
-            title={dict?.feed?.nearMe ?? "Near Me (3 km)"}
-          >
-            {isLocating ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <Compass className="size-4" />
-            )}
-            <span className="hidden sm:inline text-xs font-semibold">
-              {dict?.feed?.nearMe ?? "Near Me"}
+        {/* Mobile Filter Button */}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => setIsFilterSheetOpen(true)}
+          className="md:hidden h-11 px-3.5 gap-1.5 shrink-0 rounded-xl"
+        >
+          <SlidersHorizontal className="size-4 text-primary" />
+          {activeFilterCount > 0 && (
+            <span className="flex size-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+              {activeFilterCount}
             </span>
-          </Button>
+          )}
+        </Button>
 
-          {/* Mobile Filter Button */}
+        {/* Desktop Sort Dropdown matching wireframe */}
+        <div className="relative hidden md:block">
           <Button
             type="button"
             variant="outline"
-            onClick={() => setIsFilterSheetOpen(true)}
-            className="md:hidden h-11 px-3.5 gap-1.5 relative shrink-0"
+            onClick={() =>
+              setActiveDropdown((prev) => (prev === "sort" ? null : "sort"))
+            }
+            className="h-11 px-4 gap-2 text-xs font-medium rounded-xl border-border bg-card shrink-0"
           >
-            <SlidersHorizontal className="size-4 text-primary" />
-            <span className="text-xs font-semibold">{dict?.search?.filters ?? "Filters"}</span>
-            {activeFilterCount > 0 && (
-              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                {activeFilterCount}
-              </span>
-            )}
+            <ArrowUpDown className="size-3.5 text-muted-foreground" />
+            <span>Sort: {sortLabels[sort]}</span>
+            <ChevronDown className="size-3.5 text-muted-foreground" />
           </Button>
 
-          {/* Desktop Sort Dropdown */}
-          <div className="relative hidden md:block" ref={sortRef}>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setIsSortOpen((prev) => !prev)}
-              className="h-11 px-3 gap-1.5 text-xs font-medium"
-            >
-              <ArrowUpDown className="size-3.5 text-muted-foreground" />
-              <span>{sortLabels[sort]}</span>
-              <ChevronDown className="size-3.5 text-muted-foreground" />
-            </Button>
-
-            {isSortOpen && (
-              <div className="absolute right-0 top-full mt-1.5 z-40 w-48 rounded-lg border border-border bg-popover p-1 shadow-md">
-                {(Object.keys(sortLabels) as SortOption[]).map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => handleSortChange(opt)}
-                    className={cn(
-                      "flex w-full items-center justify-between px-3 py-2 text-xs rounded-md transition-colors",
-                      sort === opt
-                        ? "bg-accent text-accent-foreground font-semibold"
-                        : "text-foreground hover:bg-muted",
-                    )}
-                  >
-                    <span>{sortLabels[opt]}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          {activeDropdown === "sort" && (
+            <div className="absolute right-0 top-full mt-1.5 z-50 w-48 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95">
+              {(Object.keys(sortLabels) as SortOption[]).map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => handleSortChange(opt)}
+                  className={cn(
+                    "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
+                    sort === opt
+                      ? "bg-accent text-accent-foreground font-semibold"
+                      : "text-foreground hover:bg-muted",
+                  )}
+                >
+                  <span>{sortLabels[opt]}</span>
+                  {sort === opt && <Check className="size-3.5 text-primary" />}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Active Filter Tags */}
-        {activeFilterCount > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            {filters.type && (
-              <Badge variant="secondary" className="gap-1 pr-1.5 text-xs">
-                <span>{filters.type}</span>
-                <X
-                  className="size-3 cursor-pointer hover:text-destructive"
-                  onClick={() => handleFilterChange({ ...filters, type: undefined })}
-                />
-              </Badge>
+        {/* Desktop Hide/Show Map Toggle matching wireframe */}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => setShowDesktopMap((prev) => !prev)}
+          className="hidden md:flex h-11 px-4 gap-2 text-xs font-medium rounded-xl border-border bg-card shrink-0"
+        >
+          <MapIcon className="size-4 text-primary" />
+          <span>{showDesktopMap ? "Hide Map" : "Show Map"}</span>
+        </Button>
+      </div>
+
+      {/* Wireframe Horizontal Filter Bar */}
+      <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-none w-full">
+        {/* Pinned Location Card matching wireframe */}
+        <div
+          onClick={handleNearMe}
+          className={cn(
+            "flex items-center gap-2.5 px-3 py-1.5 rounded-xl border transition-all shrink-0 cursor-pointer select-none",
+            hasLocation
+              ? "border-primary bg-primary/10 text-primary"
+              : "border-border bg-card hover:bg-muted/50 text-foreground",
+          )}
+        >
+          <div className="size-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
+            {isLocating ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <MapPin className="size-4" />
             )}
-            {filters.genderPreference && (
-              <Badge variant="secondary" className="gap-1 pr-1.5 text-xs">
-                <span>{filters.genderPreference}</span>
-                <X
-                  className="size-3 cursor-pointer hover:text-destructive"
-                  onClick={() => handleFilterChange({ ...filters, genderPreference: undefined })}
-                />
-              </Badge>
-            )}
-            {filters.tenantType && (
-              <Badge variant="secondary" className="gap-1 pr-1.5 text-xs">
-                <span>{filters.tenantType}</span>
-                <X
-                  className="size-3 cursor-pointer hover:text-destructive"
-                  onClick={() => handleFilterChange({ ...filters, tenantType: undefined })}
-                />
-              </Badge>
-            )}
-            {(filters.minRent || filters.maxRent) && (
-              <Badge variant="secondary" className="gap-1 pr-1.5 text-xs">
-                <span>
-                  ৳{filters.minRent || "0"} - ৳{filters.maxRent || "∞"}
-                </span>
-                <X
-                  className="size-3 cursor-pointer hover:text-destructive"
-                  onClick={() => handleFilterChange({ ...filters, minRent: "", maxRent: "" })}
-                />
-              </Badge>
-            )}
-            {filters.lat !== undefined && filters.lng !== undefined && (
-              <Badge variant="secondary" className="gap-1 pr-1.5 text-xs">
-                <MapPin className="size-3 text-primary" />
-                <span>{filters.radius} km</span>
-                <X
-                  className="size-3 cursor-pointer hover:text-destructive"
-                  onClick={() =>
-                    handleFilterChange({
-                      ...filters,
-                      lat: undefined,
-                      lng: undefined,
-                    })
-                  }
-                />
-              </Badge>
-            )}
+          </div>
+          <div className="flex flex-col text-left">
+            <span className="text-xs font-bold leading-tight">
+              {hasLocation ? (filters.area || "Pinned Location") : "Pinned Location"}
+            </span>
+            <span className="text-xs text-muted-foreground leading-tight">
+              {hasLocation ? `${filters.radius} km radius` : "Click map to set center"}
+            </span>
+          </div>
+          {hasLocation && (
             <button
               type="button"
-              onClick={handleResetFilters}
-              className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2 ml-1"
+              onClick={(e) => {
+                e.stopPropagation()
+                handleFilterChange({ ...filters, lat: undefined, lng: undefined, area: "" })
+              }}
+              className="p-1 rounded-md text-muted-foreground hover:text-foreground cursor-pointer"
             >
-              {dict?.search?.reset ?? "Clear all"}
+              <X className="size-3.5" />
             </button>
-          </div>
+          )}
+        </div>
+
+        {/* Radius input box matching wireframe Radius [ 2 ] km */}
+        <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border bg-card shrink-0 text-xs font-medium">
+          <span className="text-muted-foreground font-semibold">Radius</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            value={filters.radius}
+            onChange={(e) => {
+              const val = parseInt(e.target.value.replace(/\D/g, ""), 10)
+              if (!isNaN(val) && val > 0 && val <= 30) {
+                handleFilterChange({ ...filters, radius: val })
+              }
+            }}
+            className="w-7 text-center font-bold text-foreground bg-muted/60 rounded px-1 py-0.5 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          />
+          <span className="text-muted-foreground">km</span>
+        </div>
+
+        {/* Type Dropdown Pill matching wireframe */}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              setActiveDropdown((prev) => (prev === "type" ? null : "type"))
+            }
+            className={cn(
+              "flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer",
+              filters.type
+                ? "border-primary bg-primary/10 text-primary font-semibold"
+                : "border-border bg-card text-foreground hover:bg-muted/50",
+            )}
+          >
+            <span>
+              {filters.type
+                ? dict?.listing?.types?.[filters.type] ?? filters.type
+                : "Type"}
+            </span>
+            <ChevronDown className="size-3.5 text-muted-foreground" />
+          </button>
+
+          {activeDropdown === "type" && (
+            <div className="absolute left-0 top-full mt-1.5 z-50 w-48 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95">
+              {[
+                { label: "All Types", value: undefined },
+                { label: dict?.listing?.types?.SEAT ?? "Seat in Shared Room", value: "SEAT" },
+                { label: dict?.listing?.types?.ROOM ?? "Single Room", value: "ROOM" },
+                { label: dict?.listing?.types?.FLAT ?? "Entire Flat", value: "FLAT" },
+              ].map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    handleFilterChange({ ...filters, type: item.value as AccommodationType | undefined })
+                    setActiveDropdown(null)
+                  }}
+                  className={cn(
+                    "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
+                    filters.type === item.value
+                      ? "bg-accent text-accent-foreground font-semibold"
+                      : "text-foreground hover:bg-muted",
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {filters.type === item.value && <Check className="size-3.5 text-primary" />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Price Dropdown Pill matching wireframe */}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              setActiveDropdown((prev) => (prev === "price" ? null : "price"))
+            }
+            className={cn(
+              "flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer",
+              filters.minRent || filters.maxRent
+                ? "border-primary bg-primary/10 text-primary font-semibold"
+                : "border-border bg-card text-foreground hover:bg-muted/50",
+            )}
+          >
+            <span>
+              {filters.minRent || filters.maxRent
+                ? `৳${filters.minRent || "0"} - ৳${filters.maxRent || "∞"}`
+                : "Price"}
+            </span>
+            <ChevronDown className="size-3.5 text-muted-foreground" />
+          </button>
+
+          {activeDropdown === "price" && (
+            <div className="absolute left-0 top-full mt-1.5 z-50 w-64 rounded-xl border border-border bg-popover p-4 shadow-md animate-in fade-in zoom-in-95 space-y-3">
+              <span className="text-xs font-bold text-foreground">Monthly Rent Range (BDT)</span>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <span className="text-xs text-muted-foreground block mb-1">Min Rent</span>
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    placeholder="0"
+                    value={minRentInput}
+                    onChange={(e) => setMinRentInput(e.target.value.replace(/\D/g, ""))}
+                    className="h-9 text-xs rounded-lg [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  />
+                </div>
+                <div>
+                  <span className="text-xs text-muted-foreground block mb-1">Max Rent</span>
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    placeholder="50000"
+                    value={maxRentInput}
+                    onChange={(e) => setMaxRentInput(e.target.value.replace(/\D/g, ""))}
+                    className="h-9 text-xs rounded-lg [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-end gap-2 pt-1 border-t border-border">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setMinRentInput("")
+                    setMaxRentInput("")
+                    handleFilterChange({ ...filters, minRent: "", maxRent: "" })
+                    setActiveDropdown(null)
+                  }}
+                  className="h-8 px-2.5 text-xs text-muted-foreground"
+                >
+                  Clear
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => {
+                    handleFilterChange({ ...filters, minRent: minRentInput, maxRent: maxRentInput })
+                    setActiveDropdown(null)
+                  }}
+                  className="h-8 px-3 text-xs"
+                >
+                  Apply
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Gender Dropdown Pill matching wireframe */}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              setActiveDropdown((prev) => (prev === "gender" ? null : "gender"))
+            }
+            className={cn(
+              "flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer",
+              filters.genderPreference
+                ? "border-primary bg-primary/10 text-primary font-semibold"
+                : "border-border bg-card text-foreground hover:bg-muted/50",
+            )}
+          >
+            <span>
+              {filters.genderPreference
+                ? dict?.listing?.genders?.[filters.genderPreference] ?? filters.genderPreference
+                : "Gender"}
+            </span>
+            <ChevronDown className="size-3.5 text-muted-foreground" />
+          </button>
+
+          {activeDropdown === "gender" && (
+            <div className="absolute left-0 top-full mt-1.5 z-50 w-44 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95">
+              {[
+                { label: "All Genders", value: undefined },
+                { label: dict?.listing?.genders?.MALE ?? "Male Only", value: "MALE" },
+                { label: dict?.listing?.genders?.FEMALE ?? "Female Only", value: "FEMALE" },
+                { label: dict?.listing?.genders?.ANY ?? "Any Gender", value: "ANY" },
+              ].map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    handleFilterChange({ ...filters, genderPreference: item.value as GenderPreference | undefined })
+                    setActiveDropdown(null)
+                  }}
+                  className={cn(
+                    "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
+                    filters.genderPreference === item.value
+                      ? "bg-accent text-accent-foreground font-semibold"
+                      : "text-foreground hover:bg-muted",
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {filters.genderPreference === item.value && <Check className="size-3.5 text-primary" />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Tenant Dropdown Pill matching wireframe */}
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              setActiveDropdown((prev) => (prev === "tenant" ? null : "tenant"))
+            }
+            className={cn(
+              "flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer",
+              filters.tenantType
+                ? "border-primary bg-primary/10 text-primary font-semibold"
+                : "border-border bg-card text-foreground hover:bg-muted/50",
+            )}
+          >
+            <span>
+              {filters.tenantType
+                ? dict?.listing?.tenants?.[filters.tenantType] ?? filters.tenantType
+                : "Tenant"}
+            </span>
+            <ChevronDown className="size-3.5 text-muted-foreground" />
+          </button>
+
+          {activeDropdown === "tenant" && (
+            <div className="absolute left-0 top-full mt-1.5 z-50 w-48 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95">
+              {[
+                { label: "All Tenants", value: undefined },
+                { label: dict?.listing?.tenants?.BACHELOR ?? "Bachelor / Student", value: "BACHELOR" },
+                { label: dict?.listing?.tenants?.FAMILY ?? "Family", value: "FAMILY" },
+                { label: dict?.listing?.tenants?.ANY ?? "Any Tenant", value: "ANY" },
+              ].map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    handleFilterChange({ ...filters, tenantType: item.value as TenantType | undefined })
+                    setActiveDropdown(null)
+                  }}
+                  className={cn(
+                    "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
+                    filters.tenantType === item.value
+                      ? "bg-accent text-accent-foreground font-semibold"
+                      : "text-foreground hover:bg-muted",
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {filters.tenantType === item.value && <Check className="size-3.5 text-primary" />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Clear all action */}
+        {activeFilterCount > 0 && (
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2 shrink-0 ml-1 cursor-pointer"
+          >
+            {dict?.search?.reset ?? "Clear all"}
+          </button>
         )}
       </div>
 
-      {/* Main Layout Area */}
-      <div className="flex items-start gap-6 relative">
-        {/* Desktop Sticky Filter Sidebar */}
-        <aside className="hidden md:block w-72 shrink-0 sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-1">
-          <FilterControls
-            filters={filters}
-            onChange={handleFilterChange}
-            onReset={handleResetFilters}
-            dict={dict}
-            className="pb-6"
-          />
-        </aside>
-
+      {/* Main Split Layout matching Desktop & Mobile wireframe */}
+      <div className="flex items-start gap-5 relative w-full">
         {/* Listings Cards Column */}
         <div
           className={cn(
@@ -524,45 +744,14 @@ export function SearchContainer({
             mobileView === "map" ? "hidden md:flex" : "flex",
           )}
         >
-          {/* Mobile sort row */}
-          <div className="flex md:hidden items-center justify-between pb-2 border-b border-border">
+          {/* Mobile Results Count */}
+          <div className="flex md:hidden items-center justify-between pb-1 border-b border-border">
             <span className="text-xs text-muted-foreground">
-              {total} {dict?.search?.results?.replace("{count}", total.toString()) ?? "places found"}
+              {total} places found
             </span>
-
-            <div className="relative" ref={sortRef}>
-              <button
-                type="button"
-                onClick={() => setIsSortOpen((prev) => !prev)}
-                className="flex items-center gap-1.5 text-xs font-medium text-foreground py-1 px-2 rounded-md hover:bg-muted"
-              >
-                <span>{sortLabels[sort]}</span>
-                <ChevronDown className="size-3" />
-              </button>
-
-              {isSortOpen && (
-                <div className="absolute right-0 top-full mt-1 z-40 w-44 rounded-lg border border-border bg-popover p-1 shadow-md">
-                  {(Object.keys(sortLabels) as SortOption[]).map((opt) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => handleSortChange(opt)}
-                      className={cn(
-                        "flex w-full items-center justify-between px-3 py-1.5 text-xs rounded-md",
-                        sort === opt
-                          ? "bg-accent text-accent-foreground font-semibold"
-                          : "text-foreground hover:bg-muted",
-                      )}
-                    >
-                      <span>{sortLabels[opt]}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
           </div>
 
-          {/* Results Grid */}
+          {/* Results Grid matching wireframe */}
           {isLoading ? (
             <FeedSkeleton />
           ) : listings.length === 0 ? (
@@ -571,13 +760,16 @@ export function SearchContainer({
             <div
               className={cn(
                 "grid grid-cols-1 gap-4",
-                showDesktopMap ? "lg:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3",
+                showDesktopMap ? "lg:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
               )}
             >
               {listings.map((listing) => (
                 <div
                   key={listing.id}
-                  onMouseEnter={() => setHoveredListingId(listing.id)}
+                  onMouseEnter={() => {
+                    setHoveredListingId(listing.id)
+                    setSelectedListing(listing)
+                  }}
                   onMouseLeave={() => setHoveredListingId(null)}
                 >
                   <ListingCard
@@ -599,7 +791,7 @@ export function SearchContainer({
                 size="lg"
                 onClick={handleLoadMore}
                 disabled={isLoadingMore}
-                className="min-w-40 gap-2 min-h-11"
+                className="min-w-40 gap-2 min-h-11 rounded-xl"
               >
                 {isLoadingMore ? (
                   <>
@@ -614,9 +806,9 @@ export function SearchContainer({
           )}
         </div>
 
-        {/* Desktop Sticky Map Panel */}
+        {/* Desktop Sticky Interactive Map Panel matching wireframe */}
         {showDesktopMap && (
-          <div className="hidden lg:block w-96 xl:w-112 shrink-0 sticky top-20 self-start h-[calc(100vh-6rem)] rounded-xl border border-border overflow-hidden shadow-sm">
+          <div className="hidden lg:block w-96 xl:w-2/5 shrink-0 sticky top-20 self-start h-[calc(100vh-8.5rem)] rounded-2xl border border-border overflow-hidden shadow-xs">
             <SearchMap
               center={mapCenter}
               radiusKm={filters.radius}
@@ -625,15 +817,17 @@ export function SearchContainer({
               lang={lang}
               dict={dict}
               hoveredListingId={hoveredListingId}
+              selectedListingId={selectedListing?.id}
+              onSelectListing={(listing) => setSelectedListing(listing)}
             />
           </div>
         )}
       </div>
 
-      {/* Mobile Fullscreen Map View */}
+      {/* Mobile Fullscreen Map View matching wireframe */}
       <div
         className={cn(
-          "w-full h-[calc(100vh-12rem)] rounded-xl border border-border overflow-hidden md:hidden",
+          "w-full h-[calc(100vh-12rem)] rounded-2xl border border-border overflow-hidden relative md:hidden",
           mobileView === "map" ? "block" : "hidden",
         )}
       >
@@ -645,29 +839,80 @@ export function SearchContainer({
           lang={lang}
           dict={dict}
           hoveredListingId={hoveredListingId}
+          selectedListingId={selectedListing?.id}
+          onSelectListing={(listing) => setSelectedListing(listing)}
         />
+
+        {/* Floating Switch to List View Button on Mobile Map */}
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[400]">
+          <button
+            type="button"
+            onClick={() => setMobileView("list")}
+            className="flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-xs font-bold shadow-xl active:scale-95 transition-transform border border-border cursor-pointer"
+          >
+            <ListIcon className="size-4" />
+            <span>List View</span>
+          </button>
+        </div>
+
+        {/* Bottom Floating Selected Listing Card on Mobile Map matching wireframe */}
+        {selectedListing && (
+          <div
+            onClick={() => router.push(`/${lang}/listings/${selectedListing.id}`)}
+            className="absolute bottom-4 inset-x-4 z-[400] rounded-2xl border border-border bg-card/95 backdrop-blur-md p-3 shadow-xl flex items-center gap-3 cursor-pointer hover:shadow-2xl active:scale-98 transition-all"
+          >
+            <div className="relative size-16 rounded-xl overflow-hidden bg-muted shrink-0">
+              {selectedListing.photos && selectedListing.photos.length > 0 ? (
+                <Image
+                  src={selectedListing.photos[0].imageUrl}
+                  alt={selectedListing.title}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
+                  <Home className="size-6" />
+                </div>
+              )}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-sm font-bold text-primary">
+                  ৳ {selectedListing.monthlyRent.toLocaleString()}
+                </span>
+                <span className="text-xs text-muted-foreground">/mo</span>
+              </div>
+              <h4 className="text-xs font-bold text-foreground truncate mt-0.5">
+                {selectedListing.title}
+              </h4>
+              <p className="text-xs text-muted-foreground truncate flex items-center gap-1 mt-0.5">
+                <MapPin className="size-3 text-muted-foreground shrink-0" />
+                <span>{selectedListing.area}</span>
+                {selectedListing.distanceKm !== undefined && (
+                  <span>· {selectedListing.distanceKm.toFixed(1)} km away</span>
+                )}
+              </p>
+              <span className="inline-block mt-1 text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                Available
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Mobile Floating Map/List Switcher Pill */}
-      <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 md:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileView((prev) => (prev === "list" ? "map" : "list"))}
-          className="flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-3 text-xs font-semibold shadow-lg hover:bg-primary/90 transition-transform active:scale-95 border border-primary-foreground/20"
-        >
-          {mobileView === "list" ? (
-            <>
-              <MapIcon className="size-4" />
-              <span>{dict?.search?.mapView ?? "Map"} ({total})</span>
-            </>
-          ) : (
-            <>
-              <ListIcon className="size-4" />
-              <span>{dict?.search?.listView ?? "List"} ({total})</span>
-            </>
-          )}
-        </button>
-      </div>
+      {/* Floating Map View Switcher Button on Mobile List View matching wireframe */}
+      {mobileView === "list" && (
+        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 md:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileView("map")}
+            className="flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-xs font-bold shadow-xl active:scale-95 transition-transform border border-border cursor-pointer"
+          >
+            <MapIcon className="size-4" />
+            <span>Map View</span>
+          </button>
+        </div>
+      )}
 
       {/* Mobile Filter Sheet */}
       <Sheet open={isFilterSheetOpen} onOpenChange={setIsFilterSheetOpen}>
@@ -692,4 +937,3 @@ export function SearchContainer({
     </div>
   )
 }
-

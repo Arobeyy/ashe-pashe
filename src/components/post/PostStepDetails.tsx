@@ -10,10 +10,10 @@ import type { AccommodationType, GenderPreference, TenantType } from "@/types"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
 
 type PostStepDetailsProps = {
-  genderPreference: GenderPreference
-  setGenderPreference: (value: GenderPreference) => void
-  tenantType: TenantType
-  setTenantType: (value: TenantType) => void
+  genderPreference: GenderPreference | ""
+  setGenderPreference: (value: GenderPreference | "") => void
+  tenantType: TenantType | ""
+  setTenantType: (value: TenantType | "") => void
   facilities: string[]
   setFacilities: React.Dispatch<React.SetStateAction<string[]>>
   totalRooms: string
@@ -260,12 +260,13 @@ export function PostStepDetails({
               {dict?.post?.roomsLabel ?? "Total Rooms"}
             </label>
             <Input
-              type="number"
-              min="0"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               value={totalRooms}
-              onChange={(e) => setTotalRooms(e.target.value)}
+              onChange={(e) => setTotalRooms(e.target.value.replace(/\D/g, ""))}
               placeholder="e.g. 3"
-              className="h-10 rounded-lg text-sm"
+              className="h-10 rounded-lg text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
 
@@ -274,12 +275,13 @@ export function PostStepDetails({
               {dict?.post?.washroomsLabel ?? "Total Washrooms"}
             </label>
             <Input
-              type="number"
-              min="0"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               value={totalWashrooms}
-              onChange={(e) => setTotalWashrooms(e.target.value)}
+              onChange={(e) => setTotalWashrooms(e.target.value.replace(/\D/g, ""))}
               placeholder="e.g. 2"
-              className="h-10 rounded-lg text-sm"
+              className="h-10 rounded-lg text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
 
@@ -288,12 +290,13 @@ export function PostStepDetails({
               {dict?.post?.balconiesLabel ?? "Balconies"}
             </label>
             <Input
-              type="number"
-              min="0"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               value={balconies}
-              onChange={(e) => setBalconies(e.target.value)}
+              onChange={(e) => setBalconies(e.target.value.replace(/\D/g, ""))}
               placeholder="e.g. 1"
-              className="h-10 rounded-lg text-sm"
+              className="h-10 rounded-lg text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
 
@@ -302,12 +305,13 @@ export function PostStepDetails({
               {dict?.post?.floorLabel ?? "Floor Level"}
             </label>
             <Input
-              type="number"
-              min="0"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               value={floorLevel}
-              onChange={(e) => setFloorLevel(e.target.value)}
+              onChange={(e) => setFloorLevel(e.target.value.replace(/\D/g, ""))}
               placeholder="e.g. 4"
-              className="h-10 rounded-lg text-sm"
+              className="h-10 rounded-lg text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
         </div>

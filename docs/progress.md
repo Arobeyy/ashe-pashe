@@ -214,7 +214,26 @@
 
 ---
 
+### Search Page Remodeling & Post Creation Enhancements (Completed)
+* **Wireframe Search Page Remodeling (`SearchContainer.tsx` & `SearchMap.tsx`):**
+  * **Desktop Layout:** Top search bar with text search input, `Sort: Newest ⌵` dropdown, and `Hide/Show Map` toggle button. Below is the horizontal filter bar featuring Pinned Location card with clear button, integer `Radius [ 2 ] km` input, and dropdown pills for `Type ⌵`, `Price ⌵`, `Gender ⌵`, `Tenant ⌵`. Two-column listing cards grid on the left and sticky interactive Leaflet map on the right (expanding to 3/4 columns when map is collapsed).
+  * **Mobile Layout:** Mobile search header with filter sheet trigger button, horizontal scrollable filter pills, and a floating centered pill toggle ("Map View" ↔ "List View"). Fullscreen map view features a bottom floating preview card of the selected accommodation.
+  * **Search Map Markers:** Center pin redesigned with red pulse marker, Airbnb-style price pills (`৳X,XXX`), floating radius indicator badge (`2 km radius`), and click-to-select map interaction.
+* **Listing Card Interactions (`ListingCard.tsx`):**
+  * Navigates to full listing page (`/[lang]/listings/[id]`) on clicking photo, title, rent, or anywhere on the card body, stopping propagation on interactive controls.
+  * Immediate optimistic bookmark state toggle with dynamic `savedCount` counter displayed next to bookmark icon on both thumbnail and footer.
+* **Nearby Area Privacy Guard (`ListingLocationMap.tsx`):**
+  * When poster selects "Nearby Area" (`locationPrecision === "APPROXIMATE"`), exact pin toggle is disabled and hidden on the listing detail page, rendering an off-centered circle (~260m) with a privacy note.
+* **Post Accommodation Form Adjustments (`PostStep*.tsx`):**
+  * Upload photos from user device only (URL input option completely removed).
+  * Monthly rent integer input box with spinners removed; price preset buttons removed.
+  * Area and detailed address inputs streamlined with smart suggestions removed.
+  * Step 3 (Details & Amenities) fields default to blank: Facilities (`[]`), Gender & Tenant Preferences (`""`), and Flat Information numeric inputs (`totalRooms`, `totalWashrooms`, `balconies`, `floorLevel`) default to blank with `e.g.` placeholders and no spinners.
+
+---
+
 ## 🚀 Status
-* **All phases (0 through 13) and branding milestones are 100% complete and fully verified.**
+* **All phases (0 through 13), branding, and wireframe remodeling are 100% complete and fully verified.**
+
 
 

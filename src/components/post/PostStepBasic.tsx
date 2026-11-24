@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Building2, Bed, DoorClosed, Check, Sparkles } from "lucide-react"
+import { Building2, Bed, DoorClosed, Check } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
@@ -48,8 +48,6 @@ const TYPE_OPTIONS: {
     icon: Building2,
   },
 ]
-
-const RENT_PRESETS = ["3500", "5000", "7500", "10000", "15000", "22000"]
 
 export function PostStepBasic({
   title,
@@ -146,32 +144,19 @@ export function PostStepBasic({
               ৳
             </span>
             <Input
-              type="number"
-              min="0"
-              step="100"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               value={monthlyRent}
-              onChange={(e) => setMonthlyRent(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value.replace(/\D/g, "")
+                setMonthlyRent(val)
+              }}
               placeholder={dict?.post?.rentPlaceholder ?? "e.g. 8500"}
               className={cn("h-11 pl-8 rounded-lg text-sm font-medium", errors.monthlyRent && "border-destructive")}
             />
           </div>
           {errors.monthlyRent && <p className="text-xs text-destructive">{errors.monthlyRent}</p>}
-
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-xs text-muted-foreground mr-1 flex items-center gap-1">
-              <Sparkles className="size-3 text-primary" />
-            </span>
-            {RENT_PRESETS.map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setMonthlyRent(p)}
-                className="h-6 px-2 rounded text-xs border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-              >
-                ৳{p}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Bills Included */}
