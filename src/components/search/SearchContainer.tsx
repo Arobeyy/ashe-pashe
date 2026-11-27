@@ -810,6 +810,7 @@ export function SearchContainer({
         {showDesktopMap && (
           <div className="hidden lg:block w-96 lg:w-2/5 xl:w-5/12 2xl:w-1/3 shrink-0 sticky top-20 self-start h-[calc(100vh-8.5rem)] rounded-2xl border border-border overflow-hidden shadow-xs">
             <SearchMap
+              key="desktop-map"
               center={mapCenter}
               radiusKm={filters.radius}
               listings={listings}
@@ -824,24 +825,27 @@ export function SearchContainer({
         )}
       </div>
 
-      {/* Mobile Fullscreen Map View matching wireframe */}
+      {/* Mobile Fullscreen Map View — only mounted when active to prevent Leaflet container conflicts */}
       <div
         className={cn(
           "w-full h-[calc(100vh-12rem)] rounded-2xl border border-border overflow-hidden relative md:hidden",
           mobileView === "map" ? "block" : "hidden",
         )}
       >
-        <SearchMap
-          center={mapCenter}
-          radiusKm={filters.radius}
-          listings={listings}
-          onCenterChange={handleMapCenterChange}
-          lang={lang}
-          dict={dict}
-          hoveredListingId={hoveredListingId}
-          selectedListingId={selectedListing?.id}
-          onSelectListing={(listing) => setSelectedListing(listing)}
-        />
+        {mobileView === "map" && (
+          <SearchMap
+            key="mobile-map"
+            center={mapCenter}
+            radiusKm={filters.radius}
+            listings={listings}
+            onCenterChange={handleMapCenterChange}
+            lang={lang}
+            dict={dict}
+            hoveredListingId={hoveredListingId}
+            selectedListingId={selectedListing?.id}
+            onSelectListing={(listing) => setSelectedListing(listing)}
+          />
+        )}
 
         {/* Floating Switch to List View Button on Mobile Map */}
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[400]">

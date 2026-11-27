@@ -92,6 +92,7 @@ export default function SearchMap({
   className = "",
 }: SearchMapProps) {
   const [isLocating, setIsLocating] = React.useState(false)
+  const [mapKey] = React.useState(() => `search-map-${Math.random().toString(36).slice(2)}`)
   const mapCenter = center || DHAKA_DEFAULT
   const centerMarkerRef = React.useRef<L.Marker>(null)
 
@@ -126,6 +127,7 @@ export default function SearchMap({
   return (
     <div className={`relative h-full w-full overflow-hidden ${className}`}>
       <MapContainer
+        key={mapKey}
         center={mapCenter}
         zoom={center ? 14 : 12}
         scrollWheelZoom={true}
