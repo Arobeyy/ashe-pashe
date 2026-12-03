@@ -7,13 +7,11 @@ import {
   X,
   Building2,
   Users,
-  Compass,
   CircleDot,
-  Check,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
+import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
 import type { AccommodationType, GenderPreference, TenantType } from "@/types"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
@@ -41,7 +39,9 @@ type FilterControlsProps = {
   onCloseSheet?: () => void
 }
 
-const RADIUS_OPTIONS = [1, 3, 5, 10]
+const RADIUS_OPTIONS = [1, 2, 3, 5, 10]
+const MAX_RENT_SLIDER = 50000
+const RENT_STEP = 500
 
 const ACCOMMODATION_TYPES: { labelKey: keyof Dictionary["listing"]["types"]; value: AccommodationType }[] = [
   { labelKey: "SEAT", value: "SEAT" },
@@ -50,15 +50,15 @@ const ACCOMMODATION_TYPES: { labelKey: keyof Dictionary["listing"]["types"]; val
 ]
 
 const GENDER_OPTIONS: { labelKey: keyof Dictionary["listing"]["genders"]; value: GenderPreference }[] = [
-  { labelKey: "ANY", value: "ANY" },
   { labelKey: "MALE", value: "MALE" },
   { labelKey: "FEMALE", value: "FEMALE" },
+  { labelKey: "ANY", value: "ANY" },
 ]
 
 const TENANT_OPTIONS: { labelKey: keyof Dictionary["listing"]["tenants"]; value: TenantType }[] = [
-  { labelKey: "ANY", value: "ANY" },
   { labelKey: "BACHELOR", value: "BACHELOR" },
   { labelKey: "FAMILY", value: "FAMILY" },
+  { labelKey: "ANY", value: "ANY" },
 ]
 
 export function FilterControls({
@@ -199,10 +199,34 @@ export function FilterControls({
       </div>
 
       {/* Monthly Rent Range */}
-      <div className="flex flex-col gap-2.5">
-        <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {dict?.search?.rentRange ?? "Monthly Rent (BDT)"}
-        </label>
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {dict?.search?.rentRange ?? "Monthly Rent (BDT)"}
+          </label>
+          <span className="text-xs font-semibold text-primary">
+            ৳{(Number(filters.minRent) || 0).toLocaleString()} – ৳{(Number(filters.maxRent) || MAX_RENT_SLIDER).toLocaleString()}
+          </span>
+        </div>
+
+        <Slider
+          min={0}
+          max={MAX_RENT_SLIDER}
+          step={RENT_STEP}
+          value={[
+            Math.max(0, Math.min(MAX_RENT_SLIDER, Number(filters.minRent) || 0)),
+            Math.max(0, Math.min(MAX_RENT_SLIDER, Number(filters.maxRent) || MAX_RENT_SLIDER)),
+          ]}
+          onValueChange={(values) => {
+            if (!Array.isArray(values) || values.length < 2) return
+            const [nextMin, nextMax] = values
+            onChange({
+              ...filters,
+              minRent: nextMin > 0 ? String(nextMin) : "",
+              maxRent: nextMax < MAX_RENT_SLIDER ? String(nextMax) : "",
+            })
+          }}
+        />
 
         <div className="grid grid-cols-2 gap-2">
           <div>
@@ -243,10 +267,20 @@ export function FilterControls({
           {dict?.search?.genderPreference ?? "Gender Preference"}
         </label>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => onChange({ ...filters, genderPreference: undefined })}
+            className={cn(
+              "min-h-10 px-3.5 rounded-lg text-xs font-medium transition-colors border",
+              !filters.genderPreference
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-card text-foreground border-border hover:bg-muted",
+            )}
+          >
+            {dict?.feed?.all ?? "All"}
+          </button>
           {GENDER_OPTIONS.map(({ labelKey, value }) => {
-            const isSelected =
-              (filters.genderPreference === undefined && value === "ANY") ||
-              filters.genderPreference === value
+            const isSelected = filters.genderPreference === value
             return (
               <button
                 key={value}
@@ -254,7 +288,7 @@ export function FilterControls({
                 onClick={() =>
                   onChange({
                     ...filters,
-                    genderPreference: value === "ANY" ? undefined : value,
+                    genderPreference: isSelected ? undefined : value,
                   })
                 }
                 className={cn(
@@ -278,10 +312,20 @@ export function FilterControls({
           {dict?.search?.tenantType ?? "Tenant Preference"}
         </label>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => onChange({ ...filters, tenantType: undefined })}
+            className={cn(
+              "min-h-10 px-3.5 rounded-lg text-xs font-medium transition-colors border",
+              !filters.tenantType
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-card text-foreground border-border hover:bg-muted",
+            )}
+          >
+            {dict?.feed?.all ?? "All"}
+          </button>
           {TENANT_OPTIONS.map(({ labelKey, value }) => {
-            const isSelected =
-              (filters.tenantType === undefined && value === "ANY") ||
-              filters.tenantType === value
+            const isSelected = filters.tenantType === value
             return (
               <button
                 key={value}
@@ -289,7 +333,7 @@ export function FilterControls({
                 onClick={() =>
                   onChange({
                     ...filters,
-                    tenantType: value === "ANY" ? undefined : value,
+                    tenantType: isSelected ? undefined : value,
                   })
                 }
                 className={cn(

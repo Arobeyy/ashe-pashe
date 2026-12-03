@@ -63,8 +63,13 @@ const createListingIcon = (price: number, isHovered: boolean, isSelected: boolea
 // Dynamically pans map viewport when target center point changes
 function MapViewController({ center }: { center: [number, number] }) {
   const map = useMap()
+  const prevCenterRef = React.useRef<[number, number] | null>(null)
   React.useEffect(() => {
-    map.setView(center, map.getZoom(), { animate: true })
+    const prev = prevCenterRef.current
+    if (!prev || prev[0] !== center[0] || prev[1] !== center[1]) {
+      prevCenterRef.current = center
+      map.setView(center, map.getZoom(), { animate: true })
+    }
   }, [center, map])
   return null
 }
@@ -142,7 +147,7 @@ export default function SearchMap({
         <MapClickHandler onMapClick={onCenterChange} />
 
         {/* Center pin and visual search radius indicator */}
-        {center && (
+        {center ? (
           <>
             <Marker
               position={center}
@@ -173,12 +178,26 @@ export default function SearchMap({
               pathOptions={{
                 color: "var(--primary)",
                 fillColor: "var(--primary)",
-                fillOpacity: 0.12,
-                weight: 1.5,
-                dashArray: "4 4",
+                fillOpacity: 0.14,
+                opacity: 0.75,
+                weight: 2,
+                dashArray: "6 4",
               }}
             />
           </>
+        ) : (
+          <Circle
+            center={DHAKA_DEFAULT}
+            radius={radiusKm * 1000}
+            pathOptions={{
+              color: "var(--primary)",
+              fillColor: "var(--primary)",
+              fillOpacity: 0.06,
+              opacity: 0.45,
+              weight: 1.5,
+              dashArray: "6 6",
+            }}
+          />
         )}
 
         {/* Accommodation listing markers */}
@@ -254,11 +273,9 @@ export default function SearchMap({
       </MapContainer>
 
       {/* Radius indicator badge */}
-      {center && (
-        <div className="absolute top-3 right-14 z-30 pointer-events-none rounded-full bg-background/90 backdrop-blur-md px-3 py-1 text-xs font-semibold text-foreground border border-border shadow-xs">
-          {radiusKm} km radius
-        </div>
-      )}
+      <div className="absolute top-3 right-3 z-[400] pointer-events-none rounded-full bg-background/90 backdrop-blur-md px-3 py-1 text-xs font-semibold text-foreground border border-border shadow-xs">
+        {center ? `${radiusKm} km radius` : `${radiusKm} km preview · click map to pin`}
+      </div>
 
       {/* Floating GPS button */}
       <button

@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import dynamic from "next/dynamic"
 import Image from "next/image"
-import { useSearchParams, useRouter } from "next/navigation"
+import { useRouter } from "next/navigation"
 import {
   Search,
   SlidersHorizontal,
@@ -16,13 +17,15 @@ import {
   ArrowUpDown,
   Home,
   Check,
+  Minus,
+  Plus,
 } from "lucide-react"
 import { ListingCard } from "@/components/feed/ListingCard"
 import { FeedSkeleton } from "@/components/feed/FeedSkeleton"
 import { FeedEmptyState } from "@/components/feed/FeedEmptyState"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
+import { Slider } from "@/components/ui/slider"
 import {
   Sheet,
   SheetContent,
@@ -69,6 +72,10 @@ type SearchContainerProps = {
 
 type DropdownKey = "sort" | "type" | "price" | "gender" | "tenant" | null
 
+const MAX_RENT_SLIDER = 50000
+const RENT_STEP = 500
+const DHAKA_DEFAULT_COORDS = { lat: 23.8103, lng: 90.4125 }
+
 export function SearchContainer({
   initialListings,
   initialTotal,
@@ -79,7 +86,6 @@ export function SearchContainer({
   dict,
 }: SearchContainerProps) {
   const router = useRouter()
-  const searchParams = useSearchParams()
 
   const [listings, setListings] = React.useState<ListingCardType[]>(initialListings)
   const [total, setTotal] = React.useState(initialTotal)
@@ -99,20 +105,36 @@ export function SearchContainer({
   )
 
   const [activeDropdown, setActiveDropdown] = React.useState<DropdownKey>(null)
+  const [popoverPos, setPopoverPos] = React.useState<{ top: number; left: number } | null>(null)
   const [minRentInput, setMinRentInput] = React.useState(initialFilters.minRent || "")
   const [maxRentInput, setMaxRentInput] = React.useState(initialFilters.maxRent || "")
+  const [radiusInput, setRadiusInput] = React.useState(initialFilters.radius.toString())
 
   const dropdownContainerRef = React.useRef<HTMLDivElement>(null)
+  const popoverRef = React.useRef<HTMLDivElement>(null)
   const debounceTimerRef = React.useRef<NodeJS.Timeout | null>(null)
-  const isFirstRender = React.useRef(true)
+
+  const toggleDropdown = (key: Exclude<DropdownKey, null>, triggerEl: HTMLElement) => {
+    if (activeDropdown === key) {
+      setActiveDropdown(null)
+      setPopoverPos(null)
+      return
+    }
+    const rect = triggerEl.getBoundingClientRect()
+    const popoverWidth = key === "price" ? 288 : 208
+    const clampedLeft = Math.max(16, Math.min(rect.left, window.innerWidth - popoverWidth - 16))
+    setPopoverPos({ top: rect.bottom + 6, left: clampedLeft })
+    setActiveDropdown(key)
+  }
 
   React.useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (
-        dropdownContainerRef.current &&
-        !dropdownContainerRef.current.contains(event.target as Node)
-      ) {
+      const target = event.target as Node
+      const inContainer = dropdownContainerRef.current?.contains(target)
+      const inPopover = popoverRef.current?.contains(target)
+      if (!inContainer && !inPopover) {
         setActiveDropdown(null)
+        setPopoverPos(null)
       }
     }
     if (activeDropdown) {
@@ -225,16 +247,15 @@ export function SearchContainer({
     [fetchListings, syncUrlParams],
   )
 
-  const handleFilterChange = (newFilters: SearchFilterState) => {
-    const isTextOnlyChange =
+  const handleFilterChange = React.useCallback((newFilters: SearchFilterState) => {
+    // Only debounce for free-text inputs; apply immediately for discrete selections
+    const isTextChange =
       newFilters.q !== filters.q ||
-      newFilters.area !== filters.area ||
-      newFilters.minRent !== filters.minRent ||
-      newFilters.maxRent !== filters.maxRent
+      newFilters.area !== filters.area
 
     setFilters(newFilters)
-    applyFilters(newFilters, sort, !isTextOnlyChange)
-  }
+    applyFilters(newFilters, sort, !isTextChange)
+  }, [filters, sort, applyFilters])
 
   const handleSortChange = (newSort: SortOption) => {
     setSort(newSort)
@@ -258,8 +279,10 @@ export function SearchContainer({
     setFilters(resetState)
     setMinRentInput("")
     setMaxRentInput("")
+    setRadiusInput("3")
     setSort("newest")
     setActiveDropdown(null)
+    setPopoverPos(null)
     applyFilters(resetState, "newest", true)
   }
 
@@ -273,7 +296,7 @@ export function SearchContainer({
     applyFilters(updated, sort, true)
   }
 
-  // Activates geolocation on demand and centers within 3 km radius
+  // Activates geolocation on demand and falls back to Dhaka center if unavailable
   const handleNearMe = () => {
     if (filters.lat !== undefined && filters.lng !== undefined) {
       handleFilterChange({
@@ -283,7 +306,15 @@ export function SearchContainer({
       })
       return
     }
-    if (!navigator.geolocation) return
+    if (!navigator.geolocation) {
+      handleFilterChange({
+        ...filters,
+        lat: DHAKA_DEFAULT_COORDS.lat,
+        lng: DHAKA_DEFAULT_COORDS.lng,
+        radius: filters.radius || 3,
+      })
+      return
+    }
     setIsLocating(true)
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -297,6 +328,12 @@ export function SearchContainer({
       },
       () => {
         setIsLocating(false)
+        handleFilterChange({
+          ...filters,
+          lat: DHAKA_DEFAULT_COORDS.lat,
+          lng: DHAKA_DEFAULT_COORDS.lng,
+          radius: filters.radius || 3,
+        })
       },
       { timeout: 10000, enableHighAccuracy: true },
     )
@@ -466,22 +503,57 @@ export function SearchContainer({
           )}
         </div>
 
-        {/* Radius input box matching wireframe Radius [ 2 ] km */}
-        <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border bg-card shrink-0 text-xs font-medium">
+        {/* Radius stepper & input box matching wireframe Radius [ 2 ] km */}
+        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-border bg-card shrink-0 text-xs font-medium h-10">
           <span className="text-muted-foreground font-semibold">Radius</span>
+          <button
+            type="button"
+            aria-label="Decrease radius"
+            onClick={() => {
+              const next = Math.max(1, filters.radius - 1)
+              setRadiusInput(next.toString())
+              handleFilterChange({ ...filters, radius: next })
+            }}
+            className="size-6 flex items-center justify-center rounded-md bg-muted/70 hover:bg-muted text-foreground cursor-pointer"
+          >
+            <Minus className="size-3" />
+          </button>
           <input
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
-            value={filters.radius}
+            aria-label="Search radius in km"
+            value={radiusInput}
             onChange={(e) => {
-              const val = parseInt(e.target.value.replace(/\D/g, ""), 10)
+              const cleaned = e.target.value.replace(/\D/g, "")
+              setRadiusInput(cleaned)
+              const val = parseInt(cleaned, 10)
               if (!isNaN(val) && val > 0 && val <= 30) {
                 handleFilterChange({ ...filters, radius: val })
               }
             }}
+            onBlur={() => {
+              const val = parseInt(radiusInput, 10)
+              const clamped = isNaN(val) || val < 1 ? 1 : Math.min(30, val)
+              setRadiusInput(clamped.toString())
+              if (clamped !== filters.radius) {
+                handleFilterChange({ ...filters, radius: clamped })
+              }
+            }}
             className="w-7 text-center font-bold text-foreground bg-muted/60 rounded px-1 py-0.5 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
+          <button
+            type="button"
+            aria-label="Increase radius"
+            onClick={() => {
+              const next = Math.min(30, filters.radius + 1)
+              setRadiusInput(next.toString())
+              handleFilterChange({ ...filters, radius: next })
+            }}
+            className="size-6 flex items-center justify-center rounded-md bg-muted/70 hover:bg-muted text-foreground cursor-pointer"
+          >
+            <Plus className="size-3" />
+          </button>
           <span className="text-muted-foreground">km</span>
         </div>
 
@@ -489,9 +561,7 @@ export function SearchContainer({
         <div className="relative shrink-0">
           <button
             type="button"
-            onClick={() =>
-              setActiveDropdown((prev) => (prev === "type" ? null : "type"))
-            }
+            onClick={(e) => toggleDropdown("type", e.currentTarget)}
             className={cn(
               "flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer",
               filters.type
@@ -506,44 +576,13 @@ export function SearchContainer({
             </span>
             <ChevronDown className="size-3.5 text-muted-foreground" />
           </button>
-
-          {activeDropdown === "type" && (
-            <div className="absolute left-0 top-full mt-1.5 z-50 w-48 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95">
-              {[
-                { label: "All Types", value: undefined },
-                { label: dict?.listing?.types?.SEAT ?? "Seat in Shared Room", value: "SEAT" },
-                { label: dict?.listing?.types?.ROOM ?? "Single Room", value: "ROOM" },
-                { label: dict?.listing?.types?.FLAT ?? "Entire Flat", value: "FLAT" },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => {
-                    handleFilterChange({ ...filters, type: item.value as AccommodationType | undefined })
-                    setActiveDropdown(null)
-                  }}
-                  className={cn(
-                    "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
-                    filters.type === item.value
-                      ? "bg-accent text-accent-foreground font-semibold"
-                      : "text-foreground hover:bg-muted",
-                  )}
-                >
-                  <span>{item.label}</span>
-                  {filters.type === item.value && <Check className="size-3.5 text-primary" />}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         {/* Price Dropdown Pill matching wireframe */}
         <div className="relative shrink-0">
           <button
             type="button"
-            onClick={() =>
-              setActiveDropdown((prev) => (prev === "price" ? null : "price"))
-            }
+            onClick={(e) => toggleDropdown("price", e.currentTarget)}
             className={cn(
               "flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer",
               filters.minRent || filters.maxRent
@@ -558,74 +597,13 @@ export function SearchContainer({
             </span>
             <ChevronDown className="size-3.5 text-muted-foreground" />
           </button>
-
-          {activeDropdown === "price" && (
-            <div className="absolute left-0 top-full mt-1.5 z-50 w-64 rounded-xl border border-border bg-popover p-4 shadow-md animate-in fade-in zoom-in-95 space-y-3">
-              <span className="text-xs font-bold text-foreground">Monthly Rent Range (BDT)</span>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <span className="text-xs text-muted-foreground block mb-1">Min Rent</span>
-                  <Input
-                    type="text"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    placeholder="0"
-                    value={minRentInput}
-                    onChange={(e) => setMinRentInput(e.target.value.replace(/\D/g, ""))}
-                    className="h-9 text-xs rounded-lg [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                  />
-                </div>
-                <div>
-                  <span className="text-xs text-muted-foreground block mb-1">Max Rent</span>
-                  <Input
-                    type="text"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    placeholder="50000"
-                    value={maxRentInput}
-                    onChange={(e) => setMaxRentInput(e.target.value.replace(/\D/g, ""))}
-                    className="h-9 text-xs rounded-lg [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                  />
-                </div>
-              </div>
-              <div className="flex items-center justify-end gap-2 pt-1 border-t border-border">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setMinRentInput("")
-                    setMaxRentInput("")
-                    handleFilterChange({ ...filters, minRent: "", maxRent: "" })
-                    setActiveDropdown(null)
-                  }}
-                  className="h-8 px-2.5 text-xs text-muted-foreground"
-                >
-                  Clear
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => {
-                    handleFilterChange({ ...filters, minRent: minRentInput, maxRent: maxRentInput })
-                    setActiveDropdown(null)
-                  }}
-                  className="h-8 px-3 text-xs"
-                >
-                  Apply
-                </Button>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Gender Dropdown Pill matching wireframe */}
         <div className="relative shrink-0">
           <button
             type="button"
-            onClick={() =>
-              setActiveDropdown((prev) => (prev === "gender" ? null : "gender"))
-            }
+            onClick={(e) => toggleDropdown("gender", e.currentTarget)}
             className={cn(
               "flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer",
               filters.genderPreference
@@ -640,44 +618,13 @@ export function SearchContainer({
             </span>
             <ChevronDown className="size-3.5 text-muted-foreground" />
           </button>
-
-          {activeDropdown === "gender" && (
-            <div className="absolute left-0 top-full mt-1.5 z-50 w-44 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95">
-              {[
-                { label: "All Genders", value: undefined },
-                { label: dict?.listing?.genders?.MALE ?? "Male Only", value: "MALE" },
-                { label: dict?.listing?.genders?.FEMALE ?? "Female Only", value: "FEMALE" },
-                { label: dict?.listing?.genders?.ANY ?? "Any Gender", value: "ANY" },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => {
-                    handleFilterChange({ ...filters, genderPreference: item.value as GenderPreference | undefined })
-                    setActiveDropdown(null)
-                  }}
-                  className={cn(
-                    "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
-                    filters.genderPreference === item.value
-                      ? "bg-accent text-accent-foreground font-semibold"
-                      : "text-foreground hover:bg-muted",
-                  )}
-                >
-                  <span>{item.label}</span>
-                  {filters.genderPreference === item.value && <Check className="size-3.5 text-primary" />}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         {/* Tenant Dropdown Pill matching wireframe */}
         <div className="relative shrink-0">
           <button
             type="button"
-            onClick={() =>
-              setActiveDropdown((prev) => (prev === "tenant" ? null : "tenant"))
-            }
+            onClick={(e) => toggleDropdown("tenant", e.currentTarget)}
             className={cn(
               "flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer",
               filters.tenantType
@@ -692,36 +639,195 @@ export function SearchContainer({
             </span>
             <ChevronDown className="size-3.5 text-muted-foreground" />
           </button>
-
-          {activeDropdown === "tenant" && (
-            <div className="absolute left-0 top-full mt-1.5 z-50 w-48 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95">
-              {[
-                { label: "All Tenants", value: undefined },
-                { label: dict?.listing?.tenants?.BACHELOR ?? "Bachelor / Student", value: "BACHELOR" },
-                { label: dict?.listing?.tenants?.FAMILY ?? "Family", value: "FAMILY" },
-                { label: dict?.listing?.tenants?.ANY ?? "Any Tenant", value: "ANY" },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => {
-                    handleFilterChange({ ...filters, tenantType: item.value as TenantType | undefined })
-                    setActiveDropdown(null)
-                  }}
-                  className={cn(
-                    "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
-                    filters.tenantType === item.value
-                      ? "bg-accent text-accent-foreground font-semibold"
-                      : "text-foreground hover:bg-muted",
-                  )}
-                >
-                  <span>{item.label}</span>
-                  {filters.tenantType === item.value && <Check className="size-3.5 text-primary" />}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
+
+        {/* Portaled Filter Dropdowns so horizontal scroll container never clips them */}
+        {typeof document !== "undefined" &&
+          activeDropdown &&
+          activeDropdown !== "sort" &&
+          popoverPos &&
+          createPortal(
+            <div
+              ref={popoverRef}
+              style={{ top: popoverPos.top, left: popoverPos.left }}
+              className="fixed z-50 rounded-xl border border-border bg-popover p-1 shadow-lg animate-in fade-in zoom-in-95"
+            >
+              {activeDropdown === "type" && (
+                <div className="w-48">
+                  {[
+                    { label: "All Types", value: undefined },
+                    { label: dict?.listing?.types?.SEAT ?? "Seat in Shared Room", value: "SEAT" },
+                    { label: dict?.listing?.types?.ROOM ?? "Single Room", value: "ROOM" },
+                    { label: dict?.listing?.types?.FLAT ?? "Entire Flat", value: "FLAT" },
+                  ].map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => {
+                        handleFilterChange({ ...filters, type: item.value as AccommodationType | undefined })
+                        setActiveDropdown(null)
+                        setPopoverPos(null)
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
+                        filters.type === item.value
+                          ? "bg-accent text-accent-foreground font-semibold"
+                          : "text-foreground hover:bg-muted",
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {filters.type === item.value && <Check className="size-3.5 text-primary" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeDropdown === "price" && (
+                <div className="w-72 p-3 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-foreground">Monthly Rent (BDT)</span>
+                    <span className="text-xs font-semibold text-primary">
+                      ৳{(Number(minRentInput) || 0).toLocaleString()} – ৳{(Number(maxRentInput) || MAX_RENT_SLIDER).toLocaleString()}
+                    </span>
+                  </div>
+
+                  <Slider
+                    min={0}
+                    max={MAX_RENT_SLIDER}
+                    step={RENT_STEP}
+                    value={[
+                      Math.max(0, Math.min(MAX_RENT_SLIDER, Number(minRentInput) || 0)),
+                      Math.max(0, Math.min(MAX_RENT_SLIDER, Number(maxRentInput) || MAX_RENT_SLIDER)),
+                    ]}
+                    onValueChange={(values) => {
+                      if (!Array.isArray(values) || values.length < 2) return
+                      const [nextMin, nextMax] = values
+                      setMinRentInput(nextMin > 0 ? String(nextMin) : "")
+                      setMaxRentInput(nextMax < MAX_RENT_SLIDER ? String(nextMax) : "")
+                    }}
+                  />
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <span className="text-xs text-muted-foreground block mb-1">Min Rent</span>
+                      <Input
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="0"
+                        value={minRentInput}
+                        onChange={(e) => setMinRentInput(e.target.value.replace(/\D/g, ""))}
+                        className="h-9 text-xs rounded-lg [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
+                    </div>
+                    <div>
+                      <span className="text-xs text-muted-foreground block mb-1">Max Rent</span>
+                      <Input
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        placeholder="50000"
+                        value={maxRentInput}
+                        onChange={(e) => setMaxRentInput(e.target.value.replace(/\D/g, ""))}
+                        className="h-9 text-xs rounded-lg [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setMinRentInput("")
+                        setMaxRentInput("")
+                        handleFilterChange({ ...filters, minRent: "", maxRent: "" })
+                        setActiveDropdown(null)
+                        setPopoverPos(null)
+                      }}
+                      className="h-8 px-2.5 text-xs text-muted-foreground"
+                    >
+                      Clear
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => {
+                        handleFilterChange({ ...filters, minRent: minRentInput, maxRent: maxRentInput })
+                        setActiveDropdown(null)
+                        setPopoverPos(null)
+                      }}
+                      className="h-8 px-3 text-xs"
+                    >
+                      Apply
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {activeDropdown === "gender" && (
+                <div className="w-44">
+                  {[
+                    { label: "All Genders", value: undefined },
+                    { label: dict?.listing?.genders?.MALE ?? "Male Only", value: "MALE" },
+                    { label: dict?.listing?.genders?.FEMALE ?? "Female Only", value: "FEMALE" },
+                    { label: dict?.listing?.genders?.ANY ?? "Any Gender", value: "ANY" },
+                  ].map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => {
+                        handleFilterChange({ ...filters, genderPreference: item.value as GenderPreference | undefined })
+                        setActiveDropdown(null)
+                        setPopoverPos(null)
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
+                        filters.genderPreference === item.value
+                          ? "bg-accent text-accent-foreground font-semibold"
+                          : "text-foreground hover:bg-muted",
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {filters.genderPreference === item.value && <Check className="size-3.5 text-primary" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeDropdown === "tenant" && (
+                <div className="w-48">
+                  {[
+                    { label: "All Tenants", value: undefined },
+                    { label: dict?.listing?.tenants?.BACHELOR ?? "Bachelor / Student", value: "BACHELOR" },
+                    { label: dict?.listing?.tenants?.FAMILY ?? "Family", value: "FAMILY" },
+                    { label: dict?.listing?.tenants?.ANY ?? "Any Tenant", value: "ANY" },
+                  ].map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => {
+                        handleFilterChange({ ...filters, tenantType: item.value as TenantType | undefined })
+                        setActiveDropdown(null)
+                        setPopoverPos(null)
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer",
+                        filters.tenantType === item.value
+                          ? "bg-accent text-accent-foreground font-semibold"
+                          : "text-foreground hover:bg-muted",
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {filters.tenantType === item.value && <Check className="size-3.5 text-primary" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>,
+            document.body,
+          )}
 
         {/* Clear all action */}
         {activeFilterCount > 0 && (
