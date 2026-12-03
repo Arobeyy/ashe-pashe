@@ -40,7 +40,7 @@ async function main() {
       location: "Mirpur 10, Dhaka",
       bio: "Final year student looking for flatmates and sub-leases.",
       interests: JSON.stringify(["CSE", "Gaming", "Cricket"]),
-      avatarUrl: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=250&q=80",
+      avatarUrl: "/images/seed/avatar-arif.jpg",
     },
   })
 
@@ -56,7 +56,7 @@ async function main() {
       location: "Bashundhara R/A, Dhaka",
       bio: "Working bachelor at a local software firm, quiet and organized.",
       interests: JSON.stringify(["Coding", "Books", "Coffee"]),
-      avatarUrl: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=250&q=80",
+      avatarUrl: "/images/seed/avatar-rahim.jpg",
     },
   })
 
@@ -72,7 +72,7 @@ async function main() {
       location: "Nilkhet, Dhaka",
       bio: "Looking for friendly female roommates near medical campus.",
       interests: JSON.stringify(["Medicine", "Reading", "Badminton"]),
-      avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=250&q=80",
+      avatarUrl: "/images/seed/avatar-fatima.jpg",
     },
   })
 
@@ -101,11 +101,11 @@ async function main() {
       photos: {
         create: [
           {
-            imageUrl: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing1-1.jpg",
             displayOrder: 0,
           },
           {
-            imageUrl: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing1-2.jpg",
             displayOrder: 1,
           },
         ],
@@ -138,7 +138,7 @@ async function main() {
       photos: {
         create: [
           {
-            imageUrl: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing2-1.jpg",
             displayOrder: 0,
           },
         ],
@@ -171,11 +171,11 @@ async function main() {
       photos: {
         create: [
           {
-            imageUrl: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing3-1.jpg",
             displayOrder: 0,
           },
           {
-            imageUrl: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing3-2.jpg",
             displayOrder: 1,
           },
         ],
@@ -208,7 +208,7 @@ async function main() {
       photos: {
         create: [
           {
-            imageUrl: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing4-1.jpg",
             displayOrder: 0,
           },
         ],
@@ -241,7 +241,7 @@ async function main() {
       photos: {
         create: [
           {
-            imageUrl: "https://images.unsplash.com/photo-1540518614846-7ede433c4550?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing5-1.jpg",
             displayOrder: 0,
           },
         ],
@@ -274,7 +274,7 @@ async function main() {
       photos: {
         create: [
           {
-            imageUrl: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing6-1.jpg",
             displayOrder: 0,
           },
         ],
@@ -307,7 +307,7 @@ async function main() {
       photos: {
         create: [
           {
-            imageUrl: "https://images.unsplash.com/photo-1502005229762-ee1b40280b91?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing7-1.jpg",
             displayOrder: 0,
           },
         ],
@@ -340,7 +340,7 @@ async function main() {
       photos: {
         create: [
           {
-            imageUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+            imageUrl: "/images/seed/listing8-1.jpg",
             displayOrder: 0,
           },
         ],
