@@ -19,6 +19,7 @@ import { useCurrentUser } from "@/hooks/useCurrentUser"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/common/Logo"
+import { ThemeToggle } from "@/components/common/ThemeToggle"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
 
 type AppShellProps = {
@@ -94,7 +95,10 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <aside className="fixed top-0 bottom-0 left-0 z-30 hidden md:flex md:w-64 md:flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
+      <aside
+        style={{ viewTransitionName: "app-sidebar" }}
+        className="fixed top-0 bottom-0 left-0 z-30 hidden md:flex md:w-64 md:flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground"
+      >
         <div className="flex items-center justify-between px-5 py-4 border-b border-sidebar-border">
           <Link href={`/${lang}`} className="flex items-center gap-3 group">
             <Logo variant="icon" className="size-9 transition-transform group-hover:scale-105" />
@@ -235,7 +239,11 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
 
         <div className="p-3 border-t border-sidebar-border space-y-2">
           <div className="flex items-center justify-between px-2 py-1">
-            <span className="text-xs text-muted-foreground">Language</span>
+            <span className="text-xs text-muted-foreground">{dict?.nav?.theme ?? "Theme"}</span>
+            <ThemeToggle dict={dict} />
+          </div>
+          <div className="flex items-center justify-between px-2 py-1">
+            <span className="text-xs text-muted-foreground">{dict?.nav?.language ?? "Language"}</span>
             <Link
               href={getSwitchLocalePath(pathname, switchLang)}
               className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
@@ -246,11 +254,11 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
           </div>
 
           {isLoading ? (
-            <div className="flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent/20 animate-pulse">
-              <div className="size-8 rounded-full bg-muted" />
+            <div className="flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent/20">
+              <div className="size-8 rounded-full skeleton-shimmer shrink-0" />
               <div className="space-y-1.5 flex-1">
-                <div className="h-3 w-20 rounded bg-muted" />
-                <div className="h-2.5 w-14 rounded bg-muted" />
+                <div className="h-3 w-20 rounded skeleton-shimmer" />
+                <div className="h-2.5 w-14 rounded skeleton-shimmer" />
               </div>
             </div>
           ) : user ? (
@@ -307,7 +315,10 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
       </aside>
 
       <div className="flex-1 flex flex-col pb-16 md:pb-0 md:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur md:hidden">
+        <header
+          style={{ viewTransitionName: "app-mobile-header" }}
+          className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur md:hidden"
+        >
           <Link href={`/${lang}`} className="flex items-center gap-2.5">
             <Logo variant="icon" className="size-7" />
             <span className="font-heading font-bold text-base tracking-tight text-foreground">
@@ -315,6 +326,7 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
             </span>
           </Link>
           <div className="flex items-center gap-2">
+            <ThemeToggle dict={dict} compact />
             <Link
               href={getSwitchLocalePath(pathname, switchLang)}
               className="flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
@@ -328,7 +340,10 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
         <main className="flex-1 flex flex-col w-full">{children}</main>
       </div>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-30 h-16 border-t border-border bg-background/95 backdrop-blur flex items-center justify-around px-2 md:hidden">
+      <nav
+        style={{ viewTransitionName: "app-mobile-nav" }}
+        className="fixed bottom-0 left-0 right-0 z-30 h-16 border-t border-border bg-background/95 backdrop-blur flex items-center justify-around px-2 md:hidden"
+      >
         <Link
           href={`/${lang}`}
           className={cn(

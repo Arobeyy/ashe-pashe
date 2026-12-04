@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { ViewTransition } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -31,6 +32,7 @@ type ListingCardProps = {
   lang: string
   dict: Dictionary
   viewMode?: "grid" | "feed"
+  enableViewTransition?: boolean
   onSaveToggle?: (listingId: string, saved: boolean) => void
 }
 
@@ -74,6 +76,7 @@ export function ListingCard({
   lang,
   dict,
   viewMode = "grid",
+  enableViewTransition = false,
   onSaveToggle,
 }: ListingCardProps) {
   const router = useRouter()
@@ -171,7 +174,7 @@ export function ListingCard({
         }
         router.push(detailUrl)
       }}
-      className="group flex flex-col rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-shadow hover:shadow-md overflow-hidden cursor-pointer"
+      className="group flex flex-col rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-primary/35 overflow-hidden cursor-pointer"
     >
       <header className="flex items-center justify-between px-4 py-3 border-b border-border/50 gap-3">
         <Link
@@ -210,7 +213,7 @@ export function ListingCard({
             className={cn(
               "text-xs px-2 py-0.5",
               isAvailable
-                ? "bg-primary/90 text-primary-foreground font-medium"
+                ? "bg-success/15 text-success border border-success/30 font-semibold"
                 : "bg-muted text-muted-foreground",
             )}
           >
@@ -299,14 +302,27 @@ export function ListingCard({
         {hasPhotos ? (
           <>
             <Link href={detailUrl} className="block relative w-full h-full">
-              <Image
-                src={primaryPhoto.imageUrl}
-                alt={listing.title}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-102"
-                priority={false}
-              />
+              {enableViewTransition ? (
+                <ViewTransition name={`listing-photo-${listing.id}`} share="morph" default="none">
+                  <Image
+                    src={primaryPhoto.imageUrl}
+                    alt={listing.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-102"
+                    priority={false}
+                  />
+                </ViewTransition>
+              ) : (
+                <Image
+                  src={primaryPhoto.imageUrl}
+                  alt={listing.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-102"
+                  priority={false}
+                />
+              )}
             </Link>
 
             {photos.length > 1 && (
@@ -418,42 +434,49 @@ export function ListingCard({
                 )}
               />
             </button>
-            {isFlatInfoOpen && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 px-3 pb-2.5 pt-1 border-t border-border/40 text-muted-foreground">
-                {typeof listing.totalRooms === "number" && (
-                  <div>
-                    <span className="font-medium text-foreground">
-                      {dict?.listing?.rooms ?? "Rooms"}:
-                    </span>{" "}
-                    {listing.totalRooms}
-                  </div>
-                )}
-                {typeof listing.floorLevel === "number" && (
-                  <div>
-                    <span className="font-medium text-foreground">
-                      {dict?.listing?.floor ?? "Floor"}:
-                    </span>{" "}
-                    {listing.floorLevel}
-                  </div>
-                )}
-                {typeof listing.totalWashrooms === "number" && (
-                  <div>
-                    <span className="font-medium text-foreground">
-                      {dict?.listing?.washrooms ?? "Washrooms"}:
-                    </span>{" "}
-                    {listing.totalWashrooms}
-                  </div>
-                )}
-                {typeof listing.balconies === "number" && (
-                  <div>
-                    <span className="font-medium text-foreground">
-                      {dict?.listing?.balconies ?? "Balconies"}:
-                    </span>{" "}
-                    {listing.balconies}
-                  </div>
-                )}
+            <div
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+                isFlatInfoOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+              )}
+            >
+              <div className="overflow-hidden">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 px-3 pb-2.5 pt-1 border-t border-border/40 text-muted-foreground">
+                  {typeof listing.totalRooms === "number" && (
+                    <div>
+                      <span className="font-medium text-foreground">
+                        {dict?.listing?.rooms ?? "Rooms"}:
+                      </span>{" "}
+                      {listing.totalRooms}
+                    </div>
+                  )}
+                  {typeof listing.floorLevel === "number" && (
+                    <div>
+                      <span className="font-medium text-foreground">
+                        {dict?.listing?.floor ?? "Floor"}:
+                      </span>{" "}
+                      {listing.floorLevel}
+                    </div>
+                  )}
+                  {typeof listing.totalWashrooms === "number" && (
+                    <div>
+                      <span className="font-medium text-foreground">
+                        {dict?.listing?.washrooms ?? "Washrooms"}:
+                      </span>{" "}
+                      {listing.totalWashrooms}
+                    </div>
+                  )}
+                  {typeof listing.balconies === "number" && (
+                    <div>
+                      <span className="font-medium text-foreground">
+                        {dict?.listing?.balconies ?? "Balconies"}:
+                      </span>{" "}
+                      {listing.balconies}
+                    </div>
+                  )}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         )}
 

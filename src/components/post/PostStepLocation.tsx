@@ -11,7 +11,7 @@ import type { Dictionary } from "@/app/[lang]/dictionaries"
 const LocationPickerMap = dynamic(() => import("./LocationPickerMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-64 sm:h-80 w-full items-center justify-center rounded-xl border border-border bg-muted/40 text-xs text-muted-foreground animate-pulse">
+    <div className="flex h-64 sm:h-80 w-full items-center justify-center rounded-xl border border-border skeleton-shimmer text-xs text-muted-foreground">
       Loading interactive map...
     </div>
   ),

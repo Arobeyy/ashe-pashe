@@ -36,7 +36,7 @@ const ListingLocationMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-64 sm:h-72 w-full rounded-2xl bg-muted/40 animate-pulse border border-border flex items-center justify-center text-muted-foreground text-xs">
+      <div className="h-64 sm:h-72 w-full rounded-2xl skeleton-shimmer border border-border flex items-center justify-center text-muted-foreground text-xs">
         Loading map...
       </div>
     ),
@@ -229,7 +229,11 @@ export function ListingDetailContainer({
             <div className="flex flex-wrap items-center gap-2">
               <Badge
                 variant={status === "AVAILABLE" ? "default" : "secondary"}
-                className="font-semibold text-xs"
+                className={
+                  status === "AVAILABLE"
+                    ? "font-semibold text-xs bg-success/15 text-success border border-success/30"
+                    : "font-semibold text-xs"
+                }
               >
                 {dict.listing[status.toLowerCase() as "available" | "rented" | "hidden" | "unavailable"] || status}
               </Badge>
@@ -256,6 +260,7 @@ export function ListingDetailContainer({
           <ListingGallery
             photos={listing.photos}
             title={listing.title}
+            listingId={listing.id}
             dict={dict}
           />
 

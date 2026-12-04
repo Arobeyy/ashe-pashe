@@ -6,6 +6,9 @@ import { getDictionary, locales } from './dictionaries'
 import { AuthProvider } from '@/hooks/useCurrentUser'
 import { AuthModalProvider } from '@/components/auth/AuthModal'
 import { AppShell } from '@/components/layout/AppShell'
+import { ThemeProvider } from '@/components/common/ThemeProvider'
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('ashepashe-theme');var d=t==='light'?false:true;if(t!=='light'&&t!=='dark'){d=window.matchMedia('(prefers-color-scheme: light)').matches?false:true;}document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`
 
 const geistSans = localFont({
   src: [
@@ -49,18 +52,24 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
-        <AuthProvider>
-          <AuthModalProvider lang={lang} dict={dict}>
-            <Suspense fallback={<div className="min-h-screen bg-background" />}>
-              <AppShell lang={lang} dict={dict}>
-                {children}
-              </AppShell>
-            </Suspense>
-          </AuthModalProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <AuthModalProvider lang={lang} dict={dict}>
+              <Suspense fallback={<div className="min-h-screen bg-background" />}>
+                <AppShell lang={lang} dict={dict}>
+                  {children}
+                </AppShell>
+              </Suspense>
+            </AuthModalProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

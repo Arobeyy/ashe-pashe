@@ -51,8 +51,8 @@ import type { Dictionary } from "@/app/[lang]/dictionaries"
 const SearchMap = dynamic(() => import("./SearchMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full min-h-80 items-center justify-center bg-muted/40 rounded-xl">
-      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+    <div className="flex h-full w-full min-h-80 items-center justify-center skeleton-shimmer rounded-xl border border-border">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground bg-card/80 backdrop-blur-xs px-3 py-1.5 rounded-full border border-border">
         <Loader2 className="size-4 animate-spin text-primary" />
         <span>Loading map...</span>
       </div>
@@ -883,6 +883,7 @@ export function SearchContainer({
                     lang={lang}
                     dict={dict}
                     viewMode="grid"
+                    enableViewTransition
                   />
                 </div>
               ))}
@@ -935,7 +936,7 @@ export function SearchContainer({
       <div
         className={cn(
           "w-full h-[calc(100vh-12rem)] rounded-2xl border border-border overflow-hidden relative md:hidden",
-          mobileView === "map" ? "block" : "hidden",
+          mobileView === "map" ? "block animate-feature-in" : "hidden",
         )}
       >
         {mobileView === "map" && (

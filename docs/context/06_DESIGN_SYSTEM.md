@@ -22,6 +22,8 @@ Tokens are defined as CSS variables in `:root` (light) and `.dark` (dark mode), 
 | `--secondary` / `--secondary-foreground` | `bg-secondary`, `text-secondary-foreground` | Secondary surfaces |
 | `--muted` / `--muted-foreground` | `bg-muted`, `text-muted-foreground` | Subtle text, disabled states |
 | `--accent` / `--accent-foreground` | `bg-accent`, `text-accent-foreground` | Hover highlights |
+| `--highlight` / `--highlight-foreground` | `bg-highlight`, `text-highlight-foreground` | Warm ochre emphasis, safety tips, active pins |
+| `--success` / `--success-foreground` | `bg-success`, `text-success-foreground` | Colorblind-safe availability & confirmation states |
 | `--destructive` | `bg-destructive`, `text-destructive` | Danger/delete actions |
 | `--border` | `border-border` | All borders |
 | `--input` | `border-input` | Input field borders |

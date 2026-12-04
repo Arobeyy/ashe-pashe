@@ -436,7 +436,7 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
 
           <CardContent className="p-4 sm:p-6">
             {viewMode === "wizard" ? (
-              <div>
+              <div key={`wizard-${currentStep}`} className="animate-feature-in">
                 {currentStep === 1 && (
                   <PostStepBasic
                     title={title}

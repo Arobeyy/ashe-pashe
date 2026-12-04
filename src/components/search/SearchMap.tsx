@@ -30,9 +30,9 @@ const createCenterIcon = () =>
     className: "custom-map-center-pin",
     html: `
       <div style="position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: grab;">
-        <span style="position: absolute; width: 100%; height: 100%; border-radius: 9999px; background-color: #ef4444; opacity: 0.3; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></span>
-        <div style="position: relative; width: 24px; height: 24px; border-radius: 9999px; background-color: #ef4444; border: 3px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
-          <div style="width: 7px; height: 7px; border-radius: 9999px; background-color: white;"></div>
+        <span style="position: absolute; width: 100%; height: 100%; border-radius: 9999px; background-color: var(--highlight); opacity: 0.35; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></span>
+        <div style="position: relative; width: 24px; height: 24px; border-radius: 9999px; background-color: var(--highlight); border: 3px solid var(--card); box-shadow: 0 4px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+          <div style="width: 7px; height: 7px; border-radius: 9999px; background-color: var(--highlight-foreground);"></div>
         </div>
       </div>
     `,

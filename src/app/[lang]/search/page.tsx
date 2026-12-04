@@ -1,10 +1,10 @@
-import { Suspense } from "react"
+import { Suspense, ViewTransition } from "react"
 import type { Metadata } from "next"
 import { getDictionary } from "../dictionaries"
 import { getListings } from "@/lib/listings"
 import { getSession } from "@/lib/auth"
 import { SearchContainer } from "@/components/search/SearchContainer"
-import { FeedSkeleton } from "@/components/feed/FeedSkeleton"
+import SearchLoading from "./loading"
 import type { AccommodationType, GenderPreference, SortOption, TenantType } from "@/types"
 import type { SearchFilterState } from "@/components/search/FilterControls"
 
@@ -126,12 +126,14 @@ export default async function SearchPage({
     <div className="flex flex-col flex-1 bg-background font-sans">
       <Suspense
         fallback={
-          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-8">
-            <FeedSkeleton />
-          </div>
+          <ViewTransition exit="slide-down" default="none">
+            <SearchLoading />
+          </ViewTransition>
         }
       >
-        <SearchContent lang={lang} searchParamsPromise={searchParams} />
+        <ViewTransition enter="slide-up" default="none">
+          <SearchContent lang={lang} searchParamsPromise={searchParams} />
+        </ViewTransition>
       </Suspense>
     </div>
   )

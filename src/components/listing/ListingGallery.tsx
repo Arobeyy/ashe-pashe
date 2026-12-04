@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { ViewTransition } from "react"
 import Image from "next/image"
 import {
   Carousel,
@@ -20,10 +21,11 @@ import type { Dictionary } from "@/app/[lang]/dictionaries"
 type ListingGalleryProps = {
   photos: PhotoItem[]
   title: string
+  listingId?: string
   dict: Dictionary
 }
 
-export function ListingGallery({ photos, title, dict }: ListingGalleryProps) {
+export function ListingGallery({ photos, title, listingId, dict }: ListingGalleryProps) {
   const [api, setApi] = React.useState<CarouselApi>()
   const [currentIndex, setCurrentIndex] = React.useState(0)
   const [lightboxOpen, setLightboxOpen] = React.useState(false)
@@ -68,14 +70,27 @@ export function ListingGallery({ photos, title, dict }: ListingGalleryProps) {
                   className="relative aspect-video w-full cursor-pointer bg-muted/30 overflow-hidden"
                   onClick={() => openLightbox(idx)}
                 >
-                  <Image
-                    src={photo.imageUrl}
-                    alt={`${title} - Photo ${idx + 1}`}
-                    fill
-                    priority={idx === 0}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 800px"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.01]"
-                  />
+                  {idx === 0 && listingId ? (
+                    <ViewTransition name={`listing-photo-${listingId}`} share="morph" default="none">
+                      <Image
+                        src={photo.imageUrl}
+                        alt={`${title} - Photo ${idx + 1}`}
+                        fill
+                        priority
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 800px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+                      />
+                    </ViewTransition>
+                  ) : (
+                    <Image
+                      src={photo.imageUrl}
+                      alt={`${title} - Photo ${idx + 1}`}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 800px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+                    />
+                  )}
                 </div>
               </CarouselItem>
             ))}

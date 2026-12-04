@@ -1,10 +1,10 @@
-import { Suspense } from "react"
+import { Suspense, ViewTransition } from "react"
 import type { Metadata } from "next"
 import { getDictionary } from "./dictionaries"
 import { getListings } from "@/lib/listings"
 import { getSession } from "@/lib/auth"
 import { FeedContainer } from "@/components/feed/FeedContainer"
-import { FeedSkeleton } from "@/components/feed/FeedSkeleton"
+import FeedLoading from "./loading"
 
 type HomePageProps = {
   params: Promise<{ lang: string }>
@@ -58,12 +58,14 @@ export default async function Home({
     <div className="flex flex-col flex-1 bg-background font-sans">
       <Suspense
         fallback={
-          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-8">
-            <FeedSkeleton />
-          </div>
+          <ViewTransition exit="slide-down" default="none">
+            <FeedLoading />
+          </ViewTransition>
         }
       >
-        <FeedContent lang={lang} />
+        <ViewTransition enter="slide-up" default="none">
+          <FeedContent lang={lang} />
+        </ViewTransition>
       </Suspense>
     </div>
   )

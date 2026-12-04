@@ -200,8 +200,8 @@ export function OwnerCard({ owner, listingId, currentUserId, lang, dict }: Owner
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs flex gap-2.5">
-              <ShieldAlert className="size-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+            <div className="p-3.5 rounded-xl border border-highlight/30 bg-highlight/10 text-foreground text-xs flex gap-2.5">
+              <ShieldAlert className="size-4 shrink-0 text-highlight mt-0.5" />
               <p>
                 Safety reminder: Never make advance deposits or money transfers before viewing the property in person and verifying identity.
               </p>

@@ -32,13 +32,12 @@ export function Logo({
       >
         <defs>
           <linearGradient id={pinGradId} x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#10B981" />
-            <stop offset="55%" stopColor="#059669" />
-            <stop offset="100%" stopColor="#047857" />
+            <stop offset="0%" stopColor="var(--primary)" />
+            <stop offset="100%" stopColor="var(--success)" />
           </linearGradient>
           <linearGradient id={doorGradId} x1="27" y1="28" x2="37" y2="42" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FBBF24" />
-            <stop offset="100%" stopColor="#F59E0B" />
+            <stop offset="0%" stopColor="var(--highlight)" />
+            <stop offset="100%" stopColor="var(--highlight)" stopOpacity="0.85" />
           </linearGradient>
         </defs>
 
@@ -49,13 +48,13 @@ export function Logo({
           />
           <path
             d="M 32 12 L 46.5 24 C 47.2 24.6 46.8 25.5 46 25.5 L 42.5 25.5 L 42.5 39.5 C 42.5 40.9 41.4 42 40 42 L 24 42 C 22.6 42 21.5 40.9 21.5 39.5 L 21.5 25.5 L 18 25.5 C 17.2 25.5 16.8 24.6 17.5 24 L 32 12 Z"
-            fill={monochrome ? "var(--background)" : "#FFFFFF"}
+            fill="var(--background)"
           />
           <path
             d="M 27 42 L 27 32.5 C 27 29.7 29.2 27.5 32 27.5 C 34.8 27.5 37 29.7 37 32.5 L 37 42 Z"
             fill={monochrome ? "currentColor" : `url(#${doorGradId})`}
           />
-          <circle cx="32" cy="19.5" r="2.8" fill={monochrome ? "currentColor" : "#059669"} />
+          <circle cx="32" cy="19.5" r="2.8" fill={monochrome ? "currentColor" : "var(--primary)"} />
         </g>
 
         <text
@@ -67,7 +66,7 @@ export function Logo({
           className="fill-foreground font-sans"
         >
           ashe
-          <tspan className="fill-primary" fill={monochrome ? undefined : "#059669"}>
+          <tspan className="fill-primary">
             pashe
           </tspan>
         </text>
@@ -97,13 +96,12 @@ export function Logo({
     >
       <defs>
         <linearGradient id={pinGradId} x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#10B981" />
-          <stop offset="55%" stopColor="#059669" />
-          <stop offset="100%" stopColor="#047857" />
+          <stop offset="0%" stopColor="var(--primary)" />
+          <stop offset="100%" stopColor="var(--success)" />
         </linearGradient>
         <linearGradient id={doorGradId} x1="27" y1="28" x2="37" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FBBF24" />
-          <stop offset="100%" stopColor="#F59E0B" />
+          <stop offset="0%" stopColor="var(--highlight)" />
+          <stop offset="100%" stopColor="var(--highlight)" stopOpacity="0.85" />
         </linearGradient>
       </defs>
 
@@ -113,13 +111,13 @@ export function Logo({
       />
       <path
         d="M 32 12 L 46.5 24 C 47.2 24.6 46.8 25.5 46 25.5 L 42.5 25.5 L 42.5 39.5 C 42.5 40.9 41.4 42 40 42 L 24 42 C 22.6 42 21.5 40.9 21.5 39.5 L 21.5 25.5 L 18 25.5 C 17.2 25.5 16.8 24.6 17.5 24 L 32 12 Z"
-        fill={monochrome ? "var(--background)" : "#FFFFFF"}
+        fill="var(--background)"
       />
       <path
         d="M 27 42 L 27 32.5 C 27 29.7 29.2 27.5 32 27.5 C 34.8 27.5 37 29.7 37 32.5 L 37 42 Z"
         fill={monochrome ? "currentColor" : `url(#${doorGradId})`}
       />
-      <circle cx="32" cy="19.5" r="2.8" fill={monochrome ? "currentColor" : "#059669"} />
+      <circle cx="32" cy="19.5" r="2.8" fill={monochrome ? "currentColor" : "var(--primary)"} />
     </svg>
   )
 }

@@ -150,9 +150,22 @@ export function ChatWindow({
 
   if (isLoading) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center h-full bg-background p-6 space-y-3 animate-pulse">
-        <div className="size-12 rounded-full bg-muted" />
-        <div className="h-4 w-32 bg-muted rounded" />
+      <div className="flex-1 flex flex-col h-full bg-background overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-card/95">
+          <div className="flex items-center gap-3">
+            <div className="size-9 rounded-full skeleton-shimmer" />
+            <div className="space-y-1.5">
+              <div className="h-3.5 w-28 rounded skeleton-shimmer" />
+              <div className="h-2.5 w-16 rounded skeleton-shimmer" />
+            </div>
+          </div>
+          <div className="h-8 w-20 rounded-lg skeleton-shimmer" />
+        </div>
+        <div className="flex-1 p-4 space-y-4">
+          <div className="h-10 w-64 rounded-2xl skeleton-shimmer" />
+          <div className="h-12 w-56 rounded-2xl ml-auto skeleton-shimmer" />
+          <div className="h-14 w-72 rounded-2xl skeleton-shimmer" />
+        </div>
       </div>
     )
   }
@@ -229,8 +242,8 @@ export function ChatWindow({
       {/* Messages Scroll Area */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {/* Safety banner reminder */}
-        <div className="mx-auto max-w-md p-3 rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs flex items-center gap-2">
-          <ShieldCheck className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div className="mx-auto max-w-md p-3 rounded-xl border border-highlight/30 bg-highlight/10 text-foreground text-xs flex items-center gap-2">
+          <ShieldCheck className="size-4 shrink-0 text-highlight" />
           <p>
             {dict.messages?.safetyTip ??
               "Safety tip: Protect your contact details and view accommodations safely. Never transfer advance funds before checking the property in person."}

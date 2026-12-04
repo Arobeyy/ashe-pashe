@@ -131,7 +131,7 @@ export function ProfileTabs({
         </div>
 
         {/* Overview Tab Content */}
-        <TabsContent value="overview" className="space-y-6 pt-4">
+        <TabsContent value="overview" className="space-y-6 pt-4 animate-feature-in">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* About Card: spans 2 columns on desktop */}
             <div className="lg:col-span-2 space-y-6">
@@ -401,7 +401,7 @@ export function ProfileTabs({
         </TabsContent>
 
         {/* Listings Tab Content */}
-        <TabsContent value="listings" className="space-y-4 pt-4">
+        <TabsContent value="listings" className="space-y-4 pt-4 animate-feature-in">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-heading font-semibold text-foreground">
               {dict.profile?.listings?.title ?? "Accommodations"} ({listings.length})
@@ -470,7 +470,7 @@ export function ProfileTabs({
 
         {/* Saved Listings Tab Content (Owner only) */}
         {isOwner && (
-          <TabsContent value="saved" className="space-y-4 pt-4">
+          <TabsContent value="saved" className="space-y-4 pt-4 animate-feature-in">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-heading font-semibold text-foreground">
                 {dict.profile?.saved?.title ?? "Saved Listings"} ({savedListings.length})

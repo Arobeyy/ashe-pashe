@@ -282,7 +282,7 @@ export function AdminDashboardContainer({
             <span className="text-xs sm:text-sm font-medium text-muted-foreground">
               {dict.admin?.stats?.pendingModeration ?? "Pending Moderation"}
             </span>
-            <div className="size-8 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center shrink-0">
+            <div className="size-8 rounded-lg bg-highlight/15 text-highlight flex items-center justify-center shrink-0">
               <Clock className="size-4" />
             </div>
           </div>
@@ -365,7 +365,7 @@ export function AdminDashboardContainer({
 
       {/* Tab 1: Reports Queue */}
       {activeTab === "reports" && (
-        <div className="space-y-4">
+        <div className="space-y-4 animate-feature-in">
           {/* Status Filter Chips */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             {(
@@ -405,9 +405,16 @@ export function AdminDashboardContainer({
 
           {/* Reports Content */}
           {isReportsLoading ? (
-            <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-2">
-              <Clock className="size-6 animate-spin text-primary" />
-              <p className="text-sm">Loading reports...</p>
+            <div className="space-y-4">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="p-5 rounded-xl border border-border bg-card space-y-3">
+                  <div className="flex justify-between">
+                    <div className="h-5 w-32 rounded-full skeleton-shimmer" />
+                    <div className="h-4 w-24 rounded skeleton-shimmer" />
+                  </div>
+                  <div className="h-12 w-full rounded-lg skeleton-shimmer" />
+                </div>
+              ))}
             </div>
           ) : reports.length === 0 ? (
             <Card className="p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3 border-dashed border-border bg-card">
@@ -626,7 +633,7 @@ export function AdminDashboardContainer({
 
       {/* Tab 2: Listings Moderation */}
       {activeTab === "listings" && (
-        <div className="space-y-4">
+        <div className="space-y-4 animate-feature-in">
           {/* Controls: Search and Filter Chips */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
@@ -694,9 +701,10 @@ export function AdminDashboardContainer({
 
           {/* Listings Content */}
           {isListingsLoading ? (
-            <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-2">
-              <Clock className="size-6 animate-spin text-primary" />
-              <p className="text-sm">Loading accommodations...</p>
+            <div className="space-y-3">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className="h-16 w-full rounded-xl border border-border skeleton-shimmer" />
+              ))}
             </div>
           ) : listings.length === 0 ? (
             <Card className="p-8 sm:p-12 text-center flex flex-col items-center justify-center gap-3 border-dashed border-border bg-card">

@@ -1,4 +1,4 @@
-import { Suspense } from "react"
+import { Suspense, ViewTransition } from "react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { getDictionary } from "../../dictionaries"
@@ -68,8 +68,16 @@ export default async function ListingDetailPage({ params }: ListingPageProps) {
 
   return (
     <main className="min-h-screen bg-background">
-      <Suspense fallback={<ListingDetailLoading />}>
-        <ListingDetailContent lang={lang} id={id} />
+      <Suspense
+        fallback={
+          <ViewTransition exit="slide-down" default="none">
+            <ListingDetailLoading />
+          </ViewTransition>
+        }
+      >
+        <ViewTransition enter="slide-up" default="none">
+          <ListingDetailContent lang={lang} id={id} />
+        </ViewTransition>
       </Suspense>
     </main>
   )

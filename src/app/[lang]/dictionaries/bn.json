@@ -14,7 +14,13 @@
     "admin": "অ্যাডমিন",
     "login": "লগইন",
     "register": "রেজিস্টার",
-    "logout": "লগআউট"
+    "logout": "লগআউট",
+    "language": "ভাষা",
+    "theme": "থিম",
+    "darkMode": "ডার্ক",
+    "lightMode": "লাইট",
+    "switchToLight": "লাইট মোডে যান",
+    "switchToDark": "ডার্ক মোডে যান"
   },
   "auth": {
     "login": "লগইন",

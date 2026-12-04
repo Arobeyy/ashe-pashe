@@ -112,6 +112,7 @@ The database includes pre-seeded demo accounts with ready-to-test listings and c
 
 | Command | Action |
 | :--- | :--- |
+| `npm run build && npm start` | use this instead of | `npm run dev` |
 | `npm run dev` | Starts local Next.js development server at `http://localhost:3000` |
 | `npm run build` | Compiles an optimized production build |
 | `npm run start` | Starts the production server after building |

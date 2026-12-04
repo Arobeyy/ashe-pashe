@@ -127,7 +127,7 @@ export function OwnerControls({
             onClick={() => handleUpdateStatus("RENTED")}
             className="w-full justify-start text-xs font-semibold gap-2 border-border bg-card hover:bg-muted"
           >
-            {isUpdating ? <Loader2 className="size-3.5 animate-spin" /> : <CheckCircle className="size-3.5 text-emerald-600" />}
+            {isUpdating ? <Loader2 className="size-3.5 animate-spin" /> : <CheckCircle className="size-3.5 text-success" />}
             {dict.listing.markRented}
           </Button>
         ) : (

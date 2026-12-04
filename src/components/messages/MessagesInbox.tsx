@@ -90,13 +90,15 @@ export function MessagesInbox({
           }`}
         >
           {selectedId ? (
-            <ChatWindow
-              conversationId={selectedId}
-              currentUserId={currentUserId}
-              lang={lang}
-              dict={dict}
-              onBack={handleBackToList}
-            />
+            <div key={selectedId} className="flex-1 flex flex-col h-full animate-feature-in">
+              <ChatWindow
+                conversationId={selectedId}
+                currentUserId={currentUserId}
+                lang={lang}
+                dict={dict}
+                onBack={handleBackToList}
+              />
+            </div>
           ) : (
             <div className="flex-1 hidden md:flex flex-col items-center justify-center p-8 text-center text-muted-foreground bg-muted/10 space-y-3">
               <div className="size-16 rounded-2xl bg-muted flex items-center justify-center text-muted-foreground shadow-2xs">
