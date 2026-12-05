@@ -15,18 +15,23 @@ export default function ListingNotFound() {
         This listing may have been removed by the host, expired, or the link might be incorrect.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <Link href="/en">
-          <Button variant="outline" className="gap-2">
-            <Home className="size-4" />
-            Home Feed
-          </Button>
-        </Link>
-        <Link href="/en/search">
-          <Button className="gap-2 bg-primary text-primary-foreground">
-            <Search className="size-4" />
-            Search Other Places
-          </Button>
-        </Link>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link href="/en" />}
+          className="gap-2"
+        >
+          <Home className="size-4" />
+          Home Feed
+        </Button>
+        <Button
+          nativeButton={false}
+          render={<Link href="/en/search" />}
+          className="gap-2 bg-primary text-primary-foreground"
+        >
+          <Search className="size-4" />
+          Search Other Places
+        </Button>
       </div>
     </div>
   )

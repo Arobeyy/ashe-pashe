@@ -25,7 +25,7 @@ type ListingGalleryProps = {
   dict: Dictionary
 }
 
-export function ListingGallery({ photos, title, listingId, dict }: ListingGalleryProps) {
+export function ListingGallery({ photos, title, listingId }: ListingGalleryProps) {
   const [api, setApi] = React.useState<CarouselApi>()
   const [currentIndex, setCurrentIndex] = React.useState(0)
   const [lightboxOpen, setLightboxOpen] = React.useState(false)
@@ -76,7 +76,8 @@ export function ListingGallery({ photos, title, listingId, dict }: ListingGaller
                         src={photo.imageUrl}
                         alt={`${title} - Photo ${idx + 1}`}
                         fill
-                        priority
+                        loading="eager"
+                        fetchPriority="high"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 800px"
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.01]"
                       />
@@ -86,7 +87,8 @@ export function ListingGallery({ photos, title, listingId, dict }: ListingGaller
                       src={photo.imageUrl}
                       alt={`${title} - Photo ${idx + 1}`}
                       fill
-                      priority={idx === 0}
+                      loading={idx === 0 ? "eager" : "lazy"}
+                      fetchPriority={idx === 0 ? "high" : "auto"}
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 800px"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.01]"
                     />

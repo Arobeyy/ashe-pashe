@@ -7,7 +7,6 @@ import type {
   ListingCard,
   ListingDetail,
   ModerationStatus,
-  PhotoItem,
   SortOption,
   TenantType,
 } from "@/types"

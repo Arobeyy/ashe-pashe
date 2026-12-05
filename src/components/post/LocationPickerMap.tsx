@@ -3,7 +3,7 @@
 import * as React from "react"
 import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from "react-leaflet"
 import L from "leaflet"
-import { LocateFixed, MapPin, Navigation, Sparkles } from "lucide-react"
+import { LocateFixed, Navigation, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
@@ -65,7 +65,6 @@ export default function LocationPickerMap({
   longitude,
   onChange,
   dict,
-  lang = "en",
   className = "",
 }: LocationPickerMapProps) {
   const [isLocating, setIsLocating] = React.useState(false)

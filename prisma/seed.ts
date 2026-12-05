@@ -14,7 +14,7 @@ async function main() {
 
   const passwordHash = await bcrypt.hash("Password123!", 10)
 
-  const admin = await prisma.user.create({
+  await prisma.user.create({
     data: {
       name: "Community Admin",
       email: "admin@community.test",
@@ -113,7 +113,7 @@ async function main() {
     },
   })
 
-  const listing2 = await prisma.accommodationListing.create({
+  await prisma.accommodationListing.create({
     data: {
       ownerId: arif.id,
       title: "Single Seat in Student Mess Room",
@@ -146,7 +146,7 @@ async function main() {
     },
   })
 
-  const listing3 = await prisma.accommodationListing.create({
+  await prisma.accommodationListing.create({
     data: {
       ownerId: rahim.id,
       title: "Modern 2-Bed Family / Bachelor Apartment",
@@ -183,7 +183,7 @@ async function main() {
     },
   })
 
-  const listing4 = await prisma.accommodationListing.create({
+  await prisma.accommodationListing.create({
     data: {
       ownerId: rahim.id,
       title: "Single Room for Working Bachelor",
@@ -249,7 +249,7 @@ async function main() {
     },
   })
 
-  const listing6 = await prisma.accommodationListing.create({
+  await prisma.accommodationListing.create({
     data: {
       ownerId: fatima.id,
       title: "Shared Seat for Female Student",
@@ -282,7 +282,7 @@ async function main() {
     },
   })
 
-  const listing7 = await prisma.accommodationListing.create({
+  await prisma.accommodationListing.create({
     data: {
       ownerId: arif.id,
       title: "Full 3-Bed Apartment for Family",
@@ -315,7 +315,7 @@ async function main() {
     },
   })
 
-  const listing8 = await prisma.accommodationListing.create({
+  await prisma.accommodationListing.create({
     data: {
       ownerId: rahim.id,
       title: "Corner Room with Huge Balcony in Mirpur 12",

@@ -869,7 +869,7 @@ export function SearchContainer({
                 showDesktopMap ? "md:grid-cols-2 2xl:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5",
               )}
             >
-              {listings.map((listing) => (
+              {listings.map((listing, idx) => (
                 <div
                   key={listing.id}
                   onMouseEnter={() => {
@@ -884,6 +884,7 @@ export function SearchContainer({
                     dict={dict}
                     viewMode="grid"
                     enableViewTransition
+                    isAboveFold={idx < 4}
                   />
                 </div>
               ))}
@@ -978,6 +979,7 @@ export function SearchContainer({
                   src={selectedListing.photos[0].imageUrl}
                   alt={selectedListing.title}
                   fill
+                  sizes="64px"
                   className="object-cover"
                 />
               ) : (

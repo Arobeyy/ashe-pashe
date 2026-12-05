@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ExternalLink, Home, ChevronDown, ChevronUp } from "lucide-react"
+import { ExternalLink, Home } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { ConversationSnippetListing } from "@/types"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
@@ -15,8 +15,6 @@ type ListingContextCardProps = {
 }
 
 export function ListingContextCard({ listing, lang, dict }: ListingContextCardProps) {
-  const [isCollapsed, setIsCollapsed] = React.useState(false)
-
   return (
     <div className="border-b border-border bg-card/80 backdrop-blur-xs px-4 py-2.5 transition-all">
       <div className="flex items-center justify-between gap-3">
@@ -56,16 +54,16 @@ export function ListingContextCard({ listing, lang, dict }: ListingContextCardPr
         </Link>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <Link href={`/${lang}/listings/${listing.id}`}>
-            <Button
-              size="sm"
-              variant="outline"
-              className="h-8 text-xs font-semibold rounded-lg gap-1 border-border"
-            >
-              <span>{dict.messages?.viewListing ?? "View Listing"}</span>
-              <ExternalLink className="size-3" />
-            </Button>
-          </Link>
+          <Button
+            size="sm"
+            variant="outline"
+            nativeButton={false}
+            render={<Link href={`/${lang}/listings/${listing.id}`} />}
+            className="h-8 text-xs font-semibold rounded-lg gap-1 border-border"
+          >
+            <span>{dict.messages?.viewListing ?? "View Listing"}</span>
+            <ExternalLink className="size-3" />
+          </Button>
         </div>
       </div>
     </div>

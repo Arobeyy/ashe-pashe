@@ -22,7 +22,7 @@ function formatMessageTime(dateString: string): string {
   }
 }
 
-export function MessageBubble({ message, isCurrentUser, lang }: MessageBubbleProps) {
+export function MessageBubble({ message, isCurrentUser }: MessageBubbleProps) {
   const [lightboxOpen, setLightboxOpen] = React.useState(false)
   const timeStr = formatMessageTime(message.createdAt)
 

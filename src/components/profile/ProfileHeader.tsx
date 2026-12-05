@@ -134,6 +134,7 @@ export function ProfileHeader({
                 {user.role === "ADMIN" && (
                   <Button
                     variant="outline"
+                    nativeButton={false}
                     render={
                       <Link
                         href={`/${lang}/admin`}
@@ -146,6 +147,7 @@ export function ProfileHeader({
                   </Button>
                 )}
                 <Button
+                  nativeButton={false}
                   render={
                     <Link
                       href={`/${lang}/profile/edit`}

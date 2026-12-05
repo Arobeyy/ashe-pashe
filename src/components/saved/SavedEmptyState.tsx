@@ -25,12 +25,14 @@ export function SavedEmptyState({ lang, dict }: SavedEmptyStateProps) {
       </p>
 
       <div className="mt-6 flex items-center justify-center">
-        <Link href={`/${lang}`}>
-          <Button className="flex items-center gap-2 h-11 px-5 text-sm font-medium">
-            <Compass className="size-4" />
-            <span>{dict?.saved?.exploreButton ?? "Explore Feed"}</span>
-          </Button>
-        </Link>
+        <Button
+          nativeButton={false}
+          render={<Link href={`/${lang}`} />}
+          className="flex items-center gap-2 h-11 px-5 text-sm font-medium"
+        >
+          <Compass className="size-4" />
+          <span>{dict?.saved?.exploreButton ?? "Explore Feed"}</span>
+        </Button>
       </div>
     </div>
   )

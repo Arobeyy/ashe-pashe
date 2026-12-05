@@ -14,9 +14,6 @@ import {
   Upload,
   Loader2,
   AlertCircle,
-  Sparkles,
-  Layers,
-  ChevronRight,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -25,7 +22,6 @@ import { PostStepLocation } from "./PostStepLocation"
 import { PostStepDetails } from "./PostStepDetails"
 import { PostStepPhotos } from "./PostStepPhotos"
 import { PostStepReview } from "./PostStepReview"
-import { useCurrentUser } from "@/hooks/useCurrentUser"
 import { cn } from "@/lib/utils"
 import type { AccommodationType, GenderPreference, TenantType } from "@/types"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
@@ -47,7 +43,6 @@ const DRAFT_STORAGE_KEY = "ashepashe_post_draft_v1"
 
 export function PostListingContainer({ lang, dict }: PostListingContainerProps) {
   const router = useRouter()
-  const { user, isLoading: isUserLoading } = useCurrentUser()
 
   const [currentStep, setCurrentStep] = React.useState(1)
   const [viewMode, setViewMode] = React.useState<"wizard" | "single">("wizard")
@@ -81,35 +76,38 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
     return new Date().toISOString().split("T")[0]
   })
 
-  // Load draft from localStorage on mount
+  // Load draft from localStorage after hydration to avoid SSR mismatch
   React.useEffect(() => {
-    try {
-      const saved = localStorage.getItem(DRAFT_STORAGE_KEY)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (parsed.title) setTitle(parsed.title)
-        if (parsed.accommodationType) setAccommodationType(parsed.accommodationType)
-        if (parsed.monthlyRent) setMonthlyRent(parsed.monthlyRent)
-        if (typeof parsed.billsIncluded === "boolean") setBillsIncluded(parsed.billsIncluded)
-        if (parsed.description) setDescription(parsed.description)
-        if (parsed.area) setArea(parsed.area)
-        if (parsed.address) setAddress(parsed.address)
-        if (typeof parsed.latitude === "number") setLatitude(parsed.latitude)
-        if (typeof parsed.longitude === "number") setLongitude(parsed.longitude)
-        if (parsed.locationPrecision) setLocationPrecision(parsed.locationPrecision)
-        if (parsed.genderPreference) setGenderPreference(parsed.genderPreference)
-        if (parsed.tenantType) setTenantType(parsed.tenantType)
-        if (Array.isArray(parsed.facilities)) setFacilities(parsed.facilities)
-        if (parsed.totalRooms) setTotalRooms(parsed.totalRooms)
-        if (parsed.totalWashrooms) setTotalWashrooms(parsed.totalWashrooms)
-        if (parsed.balconies) setBalconies(parsed.balconies)
-        if (parsed.floorLevel) setFloorLevel(parsed.floorLevel)
-        if (Array.isArray(parsed.photos)) setPhotos(parsed.photos)
-        if (parsed.availableFrom) setAvailableFrom(parsed.availableFrom)
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(DRAFT_STORAGE_KEY)
+        if (saved) {
+          const parsed = JSON.parse(saved)
+          if (parsed.title) setTitle(parsed.title)
+          if (parsed.accommodationType) setAccommodationType(parsed.accommodationType)
+          if (parsed.monthlyRent) setMonthlyRent(parsed.monthlyRent)
+          if (typeof parsed.billsIncluded === "boolean") setBillsIncluded(parsed.billsIncluded)
+          if (parsed.description) setDescription(parsed.description)
+          if (parsed.area) setArea(parsed.area)
+          if (parsed.address) setAddress(parsed.address)
+          if (typeof parsed.latitude === "number") setLatitude(parsed.latitude)
+          if (typeof parsed.longitude === "number") setLongitude(parsed.longitude)
+          if (parsed.locationPrecision) setLocationPrecision(parsed.locationPrecision)
+          if (parsed.genderPreference) setGenderPreference(parsed.genderPreference)
+          if (parsed.tenantType) setTenantType(parsed.tenantType)
+          if (Array.isArray(parsed.facilities)) setFacilities(parsed.facilities)
+          if (parsed.totalRooms) setTotalRooms(parsed.totalRooms)
+          if (parsed.totalWashrooms) setTotalWashrooms(parsed.totalWashrooms)
+          if (parsed.balconies) setBalconies(parsed.balconies)
+          if (parsed.floorLevel) setFloorLevel(parsed.floorLevel)
+          if (Array.isArray(parsed.photos)) setPhotos(parsed.photos)
+          if (parsed.availableFrom) setAvailableFrom(parsed.availableFrom)
+        }
+      } catch {
+        // Ignore localStorage errors
       }
-    } catch {
-      // Ignore localStorage errors
-    }
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [])
 
   // Save draft on change
@@ -342,7 +340,6 @@ export function PostListingContainer({ lang, dict }: PostListingContainerProps) 
               {STEPS.map((s) => {
                 const isCompleted = s.step < currentStep
                 const isCurrent = s.step === currentStep
-                const Icon = s.icon
                 return (
                   <button
                     key={s.step}

@@ -102,18 +102,9 @@ export function AdminDashboardContainer({
   // Listings state
   const [listingFilter, setListingFilter] = React.useState<ListingFilterKey>("ALL")
   const [searchQuery, setSearchQuery] = React.useState<string>("")
-  const [debouncedSearch, setDebouncedSearch] = React.useState<string>("")
   const [listings, setListings] = React.useState<AdminListingItem[]>(initialListings)
   const [isListingsLoading, setIsListingsLoading] = React.useState<boolean>(false)
   const [listingActionId, setListingActionId] = React.useState<string | null>(null)
-
-  // Debounces search query input to avoid excess API calls
-  React.useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchQuery)
-    }, 350)
-    return () => clearTimeout(timer)
-  }, [searchQuery])
 
   // Fetches reports when filter changes
   const fetchReports = React.useCallback(async (filter: ReportFilterKey) => {
@@ -191,10 +182,25 @@ export function AdminDashboardContainer({
     [],
   )
 
-  // Refetches listings when filter or search changes
+  const listingFilterRef = React.useRef<ListingFilterKey>("ALL")
+  const prevSearchRef = React.useRef<string>("")
+
+  // Debounces search query input and refetches matching listings
   React.useEffect(() => {
-    void fetchListings(listingFilter, debouncedSearch)
-  }, [listingFilter, debouncedSearch, fetchListings])
+    if (searchQuery === prevSearchRef.current) return
+    prevSearchRef.current = searchQuery
+    const timer = setTimeout(() => {
+      void fetchListings(listingFilterRef.current, searchQuery)
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [searchQuery, fetchListings])
+
+  // Refetches listings when filter chip changes
+  const handleListingFilterChange = (nextFilter: ListingFilterKey) => {
+    listingFilterRef.current = nextFilter
+    setListingFilter(nextFilter)
+    void fetchListings(nextFilter, searchQuery)
+  }
 
   // Updates moderation review status for an accommodation listing
   const handleModerationAction = async (
@@ -517,6 +523,7 @@ export function AdminDashboardContainer({
                       <Button
                         variant="outline"
                         size="sm"
+                        nativeButton={false}
                         className="min-h-11 md:min-h-8 shrink-0 w-full sm:w-auto"
                         render={
                           <a
@@ -685,7 +692,7 @@ export function AdminDashboardContainer({
                   <button
                     key={key}
                     type="button"
-                    onClick={() => setListingFilter(key)}
+                    onClick={() => handleListingFilterChange(key)}
                     className={`inline-flex items-center justify-center rounded-full px-3.5 py-1 text-xs font-medium border transition-colors min-h-11 md:min-h-8 shrink-0 ${
                       isSelected
                         ? "bg-primary text-primary-foreground border-primary"
@@ -878,6 +885,7 @@ export function AdminDashboardContainer({
                               <Button
                                 variant="ghost"
                                 size="sm"
+                                nativeButton={false}
                                 className="h-8 px-2 text-xs"
                                 render={
                                   <a

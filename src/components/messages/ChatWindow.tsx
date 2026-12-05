@@ -222,16 +222,16 @@ export function ChatWindow({
           </Link>
         </div>
 
-        <Link href={`/${lang}/profile/${detail.otherUser.id}`}>
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-8 text-xs font-semibold rounded-lg border-border"
-          >
-            <User className="size-3.5 mr-1.5" />
-            <span>Profile</span>
-          </Button>
-        </Link>
+        <Button
+          size="sm"
+          variant="outline"
+          nativeButton={false}
+          render={<Link href={`/${lang}/profile/${detail.otherUser.id}`} />}
+          className="h-8 text-xs font-semibold rounded-lg border-border"
+        >
+          <User className="size-3.5 mr-1.5" />
+          <span>Profile</span>
+        </Button>
       </div>
 
       {/* Pinned Listing Context Banner (DEC-012 Option A) */}

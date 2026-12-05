@@ -313,6 +313,7 @@ export function ProfileTabs({
                 {isOwner && (
                   <Button
                     variant="outline"
+                    nativeButton={false}
                     className="w-full justify-between text-xs min-h-11"
                     render={
                       <Link href={`/${lang}/post`}>
@@ -384,6 +385,7 @@ export function ProfileTabs({
                 </div>
                 {isOwner && (
                   <Button
+                    nativeButton={false}
                     render={
                       <Link
                         href={`/${lang}/post`}
@@ -409,6 +411,7 @@ export function ProfileTabs({
             {isOwner && (
               <Button
                 size="sm"
+                nativeButton={false}
                 render={
                   <Link
                     href={`/${lang}/post`}
@@ -505,6 +508,7 @@ export function ProfileTabs({
                 </div>
                 <Button
                   variant="outline"
+                  nativeButton={false}
                   render={
                     <Link
                       href={`/${lang}`}

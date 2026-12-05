@@ -56,12 +56,15 @@ export default function RootError({ error, reset, retry }: RootErrorProps) {
           <span>Try Again</span>
         </Button>
 
-        <Link href="/en">
-          <Button variant="outline" className="min-h-11 px-5 gap-2 font-medium">
-            <Home className="size-4" />
-            <span>Go to Home</span>
-          </Button>
-        </Link>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link href="/en" />}
+          className="min-h-11 px-5 gap-2 font-medium"
+        >
+          <Home className="size-4" />
+          <span>Go to Home</span>
+        </Button>
       </div>
     </div>
   )

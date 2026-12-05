@@ -17,10 +17,24 @@
     "logout": "Log out",
     "language": "Language",
     "theme": "Theme",
+    "appearance": "Appearance",
+    "colorPalette": "Color Palette",
+    "themeDescription": "Choose a comfortable color palette and mode",
     "darkMode": "Dark",
     "lightMode": "Light",
     "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode"
+    "switchToDark": "Switch to dark mode",
+    "customizeTheme": "Customize theme",
+    "palettes": {
+      "terracotta": {
+        "name": "Warm Terracotta",
+        "description": "Sunlit clay & warm linen"
+      },
+      "teal": {
+        "name": "Cool Teal",
+        "description": "Refreshing teal-green, colorblind-safe"
+      }
+    }
   },
   "auth": {
     "login": "Log in",

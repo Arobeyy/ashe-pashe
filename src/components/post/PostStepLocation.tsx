@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import dynamic from "next/dynamic"
-import { MapPin, Navigation, ShieldCheck, Crosshair } from "lucide-react"
+import { MapPin, ShieldCheck, Crosshair } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import type { Dictionary } from "@/app/[lang]/dictionaries"

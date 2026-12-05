@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Compass, Home, Search } from "lucide-react"
+import { Home, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Logo } from "@/components/common/Logo"
 
@@ -33,18 +33,23 @@ export default function NotFound() {
       </p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link href={`/${lang}`}>
-          <Button className="min-h-11 px-5 gap-2 font-medium">
-            <Home className="size-4" />
-            <span>{isBn ? "হোমে ফিরে যান" : "Return to Home"}</span>
-          </Button>
-        </Link>
-        <Link href={`/${lang}/search`}>
-          <Button variant="outline" className="min-h-11 px-5 gap-2 font-medium">
-            <Search className="size-4" />
-            <span>{isBn ? "বাসস্থান খুঁজুন" : "Search Listings"}</span>
-          </Button>
-        </Link>
+        <Button
+          nativeButton={false}
+          render={<Link href={`/${lang}`} />}
+          className="min-h-11 px-5 gap-2 font-medium"
+        >
+          <Home className="size-4" />
+          <span>{isBn ? "হোমে ফিরে যান" : "Return to Home"}</span>
+        </Button>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link href={`/${lang}/search`} />}
+          className="min-h-11 px-5 gap-2 font-medium"
+        >
+          <Search className="size-4" />
+          <span>{isBn ? "বাসস্থান খুঁজুন" : "Search Listings"}</span>
+        </Button>
       </div>
     </div>
   )

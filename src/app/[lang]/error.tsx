@@ -63,12 +63,15 @@ export default function ErrorBoundary({ error, reset, retry }: ErrorProps) {
           <span>{isBn ? "পুনরায় চেষ্টা করুন" : "Try Again"}</span>
         </Button>
 
-        <Link href={`/${lang}`}>
-          <Button variant="outline" className="min-h-11 px-5 gap-2 font-medium">
-            <Home className="size-4" />
-            <span>{isBn ? "হোমে ফিরে যান" : "Return to Home"}</span>
-          </Button>
-        </Link>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link href={`/${lang}`} />}
+          className="min-h-11 px-5 gap-2 font-medium"
+        >
+          <Home className="size-4" />
+          <span>{isBn ? "হোমে ফিরে যান" : "Return to Home"}</span>
+        </Button>
       </div>
     </div>
   )

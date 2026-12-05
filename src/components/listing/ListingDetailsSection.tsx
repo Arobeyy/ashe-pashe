@@ -13,7 +13,6 @@ import {
   Home,
   Users,
   Building,
-  Layers,
   Bath,
   Sun,
   Wifi,

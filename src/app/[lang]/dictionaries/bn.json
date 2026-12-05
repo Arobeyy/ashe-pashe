@@ -17,10 +17,24 @@
     "logout": "লগআউট",
     "language": "ভাষা",
     "theme": "থিম",
+    "appearance": "চেহারা / মোড",
+    "colorPalette": "কালার প্যালেট",
+    "themeDescription": "আরামদায়ক রঙের প্যালেট ও মোড বেছে নিন",
     "darkMode": "ডার্ক",
     "lightMode": "লাইট",
     "switchToLight": "লাইট মোডে যান",
-    "switchToDark": "ডার্ক মোডে যান"
+    "switchToDark": "ডার্ক মোডে যান",
+    "customizeTheme": "থিম পরিবর্তন করুন",
+    "palettes": {
+      "terracotta": {
+        "name": "ওয়ার্ম টেরাকোটা",
+        "description": "রোদেলা মাটি ও উষ্ণ লিনেন"
+      },
+      "teal": {
+        "name": "কুল টিল",
+        "description": "স্নিগ্ধ টিল-সবুজ ও বর্ণান্ধ-বান্ধব"
+      }
+    }
   },
   "auth": {
     "login": "লগইন",

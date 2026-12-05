@@ -26,10 +26,12 @@ export function MessagesInbox({
   const router = useRouter()
   const [conversations, setConversations] = React.useState<ConversationSummary[]>(initialConversations)
   const [selectedId, setSelectedId] = React.useState<string | undefined>(activeConversationId)
+  const [prevActiveId, setPrevActiveId] = React.useState<string | undefined>(activeConversationId)
 
-  React.useEffect(() => {
+  if (activeConversationId !== prevActiveId) {
+    setPrevActiveId(activeConversationId)
     setSelectedId(activeConversationId)
-  }, [activeConversationId])
+  }
 
   // Periodic poll to refresh conversation list and unread badges
   React.useEffect(() => {

@@ -218,7 +218,7 @@ export function SavedListingsContainer({
                 : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 w-full",
             )}
           >
-            {displayedListings.map((listing) => (
+            {displayedListings.map((listing, idx) => (
               <ListingCard
                 key={listing.id}
                 listing={listing}
@@ -226,6 +226,7 @@ export function SavedListingsContainer({
                 dict={dict}
                 viewMode={viewMode}
                 enableViewTransition
+                isAboveFold={idx < 4}
                 onSaveToggle={handleSaveToggle}
               />
             ))}

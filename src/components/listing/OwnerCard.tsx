@@ -14,17 +14,13 @@ import {
 } from "@/components/ui/dialog"
 import { ActionGate } from "@/components/auth/ActionGate"
 import {
-  User,
   GraduationCap,
   Briefcase,
   Phone,
-  Mail,
   Copy,
   Check,
   ShieldAlert,
-  MessageSquare,
   MessageCircle,
-  Lock,
   Loader2,
 } from "lucide-react"
 import type { ListingDetail } from "@/types"

@@ -26,12 +26,14 @@ export function FeedEmptyState({ lang, dict, onReset }: FeedEmptyStateProps) {
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
-        <Link href={`/${lang}/post`}>
-          <Button className="flex items-center gap-2 min-h-11 px-5">
-            <PlusCircle className="size-4" />
-            <span>{dict?.feed?.postListing ?? "Post a Listing"}</span>
-          </Button>
-        </Link>
+        <Button
+          nativeButton={false}
+          render={<Link href={`/${lang}/post`} />}
+          className="flex items-center gap-2 min-h-11 px-5"
+        >
+          <PlusCircle className="size-4" />
+          <span>{dict?.feed?.postListing ?? "Post a Listing"}</span>
+        </Button>
 
         {onReset && (
           <Button variant="outline" onClick={onReset} className="min-h-11 px-5">

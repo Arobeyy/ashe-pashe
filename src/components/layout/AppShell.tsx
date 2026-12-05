@@ -64,12 +64,10 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
     : `/${lang}/login?from=${encodeURIComponent(`/${lang}/messages`)}`
 
   const [unreadCount, setUnreadCount] = React.useState<number>(0)
+  const displayedUnreadCount = user ? unreadCount : 0
 
   React.useEffect(() => {
-    if (!user) {
-      setUnreadCount(0)
-      return
-    }
+    if (!user) return
 
     const fetchUnreadCount = async () => {
       try {
@@ -209,9 +207,9 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
               )}
             />
             <span className="flex-1">{dict?.nav?.messages ?? "Messages"}</span>
-            {unreadCount > 0 && (
+            {displayedUnreadCount > 0 && (
               <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
-                {unreadCount}
+                {displayedUnreadCount}
               </span>
             )}
           </Link>
@@ -406,9 +404,9 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
         >
           <div className="relative flex items-center justify-center">
             <MessageCircle className="size-5" />
-            {unreadCount > 0 && (
+            {displayedUnreadCount > 0 && (
               <span className="absolute -top-1 -right-2.5 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-primary text-xs font-bold leading-none text-primary-foreground">
-                {unreadCount > 9 ? "9+" : unreadCount}
+                {displayedUnreadCount > 9 ? "9+" : displayedUnreadCount}
               </span>
             )}
           </div>

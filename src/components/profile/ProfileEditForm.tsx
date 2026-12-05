@@ -220,8 +220,8 @@ export function ProfileEditForm({ user, lang, dict }: ProfileEditFormProps) {
 
         <div className="flex items-center gap-2">
           <Button
-            type="button"
             variant="outline"
+            nativeButton={false}
             className="min-h-11 h-10 px-4"
             render={
               <Link href={`/${lang}/profile/${user.id}`}>
@@ -774,8 +774,8 @@ export function ProfileEditForm({ user, lang, dict }: ProfileEditFormProps) {
       {/* Bottom Save & Cancel Bar */}
       <div className="flex items-center justify-end gap-3 pt-4">
         <Button
-          type="button"
           variant="outline"
+          nativeButton={false}
           className="min-h-11 h-11 px-5"
           render={
             <Link href={`/${lang}/profile/${user.id}`}>

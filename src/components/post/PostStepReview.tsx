@@ -5,21 +5,14 @@ import Image from "next/image"
 import {
   Calendar,
   MapPin,
-  CheckCircle2,
   Building2,
-  Users,
   Eye,
   Edit2,
-  Sparkles,
-  Bed,
-  DoorClosed,
   ShieldCheck,
-  Check,
 } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 import type { AccommodationType, GenderPreference, TenantType } from "@/types"
 import type { Dictionary } from "@/app/[lang]/dictionaries"
 

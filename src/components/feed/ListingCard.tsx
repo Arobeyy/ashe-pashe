@@ -21,7 +21,6 @@ import {
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { ActionGate } from "@/components/auth/ActionGate"
 import { cn } from "@/lib/utils"
 import type { ListingCard as ListingCardType } from "@/types"
@@ -33,6 +32,7 @@ type ListingCardProps = {
   dict: Dictionary
   viewMode?: "grid" | "feed"
   enableViewTransition?: boolean
+  isAboveFold?: boolean
   onSaveToggle?: (listingId: string, saved: boolean) => void
 }
 
@@ -75,8 +75,8 @@ export function ListingCard({
   listing,
   lang,
   dict,
-  viewMode = "grid",
   enableViewTransition = false,
+  isAboveFold = false,
   onSaveToggle,
 }: ListingCardProps) {
   const router = useRouter()
@@ -310,7 +310,8 @@ export function ListingCard({
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-102"
-                    priority={false}
+                    loading={isAboveFold ? "eager" : "lazy"}
+                    fetchPriority={isAboveFold ? "high" : "auto"}
                   />
                 </ViewTransition>
               ) : (
@@ -320,7 +321,8 @@ export function ListingCard({
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-102"
-                  priority={false}
+                  loading={isAboveFold ? "eager" : "lazy"}
+                  fetchPriority={isAboveFold ? "high" : "auto"}
                 />
               )}
             </Link>

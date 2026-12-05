@@ -8,8 +8,6 @@ import { AuthModalProvider } from '@/components/auth/AuthModal'
 import { AppShell } from '@/components/layout/AppShell'
 import { ThemeProvider } from '@/components/common/ThemeProvider'
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('ashepashe-theme');var d=t==='light'?false:true;if(t!=='light'&&t!=='dark'){d=window.matchMedia('(prefers-color-scheme: light)').matches?false:true;}document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`
-
 const geistSans = localFont({
   src: [
     { path: '../../../public/fonts/geist-latin.woff2', weight: '100 900' },
@@ -52,12 +50,10 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <AuthProvider>
