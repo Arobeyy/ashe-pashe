@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from "react-leaflet"
+import { TileLayer, Marker, useMap, useMapEvents } from "react-leaflet"
+import { SafeMapContainer } from "@/components/common/SafeMapContainer"
 import L from "leaflet"
 import { LocateFixed, Navigation, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -133,7 +134,7 @@ export default function LocationPickerMap({
       </div>
 
       <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-xl border border-border">
-        <MapContainer
+        <SafeMapContainer
           center={position}
           zoom={14}
           scrollWheelZoom={false}
@@ -156,7 +157,7 @@ export default function LocationPickerMap({
             draggable
             eventHandlers={markerEvents}
           />
-        </MapContainer>
+        </SafeMapContainer>
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5 pt-1">

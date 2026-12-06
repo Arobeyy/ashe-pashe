@@ -4,9 +4,10 @@ import { cn } from "@/lib/utils"
 type FeedSkeletonProps = {
   count?: number
   viewMode?: "grid" | "feed"
+  compact?: boolean
 }
 
-export function FeedSkeleton({ count = 6, viewMode = "grid" }: FeedSkeletonProps) {
+export function FeedSkeleton({ count = 6, viewMode = "grid", compact = false }: FeedSkeletonProps) {
   return (
     <div
       aria-busy="true"
@@ -14,7 +15,7 @@ export function FeedSkeleton({ count = 6, viewMode = "grid" }: FeedSkeletonProps
       className={cn(
         viewMode === "feed"
           ? "flex flex-col max-w-3xl mx-auto space-y-6 w-full"
-          : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 w-full",
+          : cn("w-full", compact ? "listing-grid-compact gap-4" : "listing-grid gap-6"),
       )}
     >
       {Array.from({ length: count }).map((_, i) => (

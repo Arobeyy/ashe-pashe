@@ -859,14 +859,14 @@ export function SearchContainer({
 
           {/* Results Grid matching wireframe */}
           {isLoading ? (
-            <FeedSkeleton />
+            <FeedSkeleton compact={showDesktopMap} />
           ) : listings.length === 0 ? (
             <FeedEmptyState lang={lang} dict={dict} onReset={handleResetFilters} />
           ) : (
             <div
               className={cn(
-                "grid grid-cols-1 gap-4",
-                showDesktopMap ? "md:grid-cols-2 2xl:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5",
+                "gap-4 w-full",
+                showDesktopMap ? "listing-grid-compact" : "listing-grid",
               )}
             >
               {listings.map((listing, idx) => (
@@ -916,7 +916,7 @@ export function SearchContainer({
 
         {/* Desktop Sticky Interactive Map Panel matching wireframe */}
         {showDesktopMap && (
-          <div className="hidden lg:block w-96 lg:w-2/5 xl:w-5/12 2xl:w-1/3 shrink-0 sticky top-20 self-start h-[calc(100vh-8.5rem)] rounded-2xl border border-border overflow-hidden shadow-xs">
+          <div className="hidden lg:block w-96 lg:w-2/5 xl:w-2/5 2xl:w-1/3 shrink-0 sticky top-20 self-start h-[calc(100vh-8.5rem)] rounded-2xl border border-border overflow-hidden shadow-xs">
             <SearchMap
               key="desktop-map"
               center={mapCenter}
@@ -995,10 +995,10 @@ export function SearchContainer({
                 </span>
                 <span className="text-xs text-muted-foreground">/mo</span>
               </div>
-              <h4 className="text-xs font-bold text-foreground truncate mt-0.5">
+              <h4 className="text-xs font-bold text-foreground leading-snug break-words mt-0.5">
                 {selectedListing.title}
               </h4>
-              <p className="text-xs text-muted-foreground truncate flex items-center gap-1 mt-0.5">
+              <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-x-1 mt-0.5">
                 <MapPin className="size-3 text-muted-foreground shrink-0" />
                 <span>{selectedListing.area}</span>
                 {selectedListing.distanceKm !== undefined && (

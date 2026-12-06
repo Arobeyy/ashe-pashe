@@ -176,12 +176,12 @@ export function ListingCard({
       }}
       className="group flex flex-col rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-primary/35 overflow-hidden cursor-pointer"
     >
-      <header className="flex items-center justify-between px-4 py-3 border-b border-border/50 gap-3">
+      <header className="flex items-start justify-between px-4 py-3 border-b border-border/50 gap-2.5">
         <Link
           href={`/${lang}/profile/${listing.ownerId}`}
-          className="flex items-center gap-2.5 min-w-0 group/author"
+          className="flex items-start gap-2.5 min-w-0 flex-1 group/author"
         >
-          <Avatar size="sm">
+          <Avatar size="sm" className="mt-0.5 shrink-0">
             {listing.owner?.avatarUrl ? (
               <AvatarImage
                 src={listing.owner.avatarUrl}
@@ -192,13 +192,13 @@ export function ListingCard({
               {(listing.owner?.name || "U").slice(0, 1).toUpperCase()}
             </AvatarFallback>
           </Avatar>
-          <div className="flex flex-col min-w-0">
-            <span className="truncate text-xs font-semibold text-foreground group-hover/author:text-primary transition-colors">
+          <div className="flex flex-col min-w-0 flex-1">
+            <span className="text-xs font-semibold leading-snug text-foreground group-hover/author:text-primary transition-colors break-words">
               {listing.owner?.name || dict?.listing?.postedBy || "Community Member"}
             </span>
-            <div className="flex items-center gap-1 text-xs text-muted-foreground truncate">
+            <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-xs text-muted-foreground mt-0.5">
               <MapPin className="size-3 shrink-0" />
-              <span className="truncate">{listing.area}</span>
+              <span className="break-words">{listing.area}</span>
               <span>•</span>
               <span className="shrink-0">
                 {formatRelativeTime(listing.createdAt, lang)}
@@ -207,21 +207,7 @@ export function ListingCard({
           </div>
         </Link>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <Badge
-            variant={isAvailable ? "default" : "secondary"}
-            className={cn(
-              "text-xs px-2 py-0.5",
-              isAvailable
-                ? "bg-success/15 text-success border border-success/30 font-semibold"
-                : "bg-muted text-muted-foreground",
-            )}
-          >
-            {isAvailable
-              ? dict?.listing?.available ?? "Available"
-              : dict?.listing?.rented ?? "Rented"}
-          </Badge>
-
+        <div className="flex items-center shrink-0">
           <div className="relative" ref={menuRef}>
             <button
               type="button"
@@ -275,6 +261,22 @@ export function ListingCard({
       </header>
 
       <div className="relative aspect-video w-full bg-muted overflow-hidden select-none">
+        <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none">
+          <Badge
+            variant={isAvailable ? "default" : "secondary"}
+            className={cn(
+              "text-xs px-2.5 py-0.5 backdrop-blur-md shadow-xs",
+              isAvailable
+                ? "bg-card/90 text-success border border-success/40 font-semibold"
+                : "bg-card/90 text-muted-foreground border border-border",
+            )}
+          >
+            {isAvailable
+              ? dict?.listing?.available ?? "Available"
+              : dict?.listing?.rented ?? "Rented"}
+          </Badge>
+        </div>
+
         {/* Wireframe top-right bookmark button */}
         <div className="absolute top-2.5 right-2.5 z-10" data-prevent-card-click>
           <ActionGate returnUrl={detailUrl}>
@@ -344,7 +346,7 @@ export function ListingCard({
         )}
 
         {copied && (
-          <div className="absolute top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3 py-1 text-xs shadow-md animate-in fade-in zoom-in-95">
+          <div className="absolute bottom-2.5 right-2.5 z-20 flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3 py-1 text-xs shadow-md animate-in fade-in zoom-in-95">
             <Check className="size-3.5" />
             <span>{dict?.listing?.linkCopied ?? "Link copied!"}</span>
           </div>
@@ -355,7 +357,7 @@ export function ListingCard({
         <div>
           <Link
             href={detailUrl}
-            className="font-heading font-semibold text-base leading-snug text-foreground hover:text-primary transition-colors line-clamp-2"
+            className="block font-heading font-semibold text-base leading-snug text-foreground hover:text-primary transition-colors break-words"
           >
             {listing.title}
           </Link>
@@ -374,9 +376,9 @@ export function ListingCard({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 mt-1 text-xs text-muted-foreground line-clamp-1">
-            <MapPin className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="truncate">{listing.address}</span>
+          <div className="flex items-start gap-1.5 mt-1.5 text-xs text-muted-foreground">
+            <MapPin className="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
+            <span className="break-words">{listing.address}</span>
           </div>
         </div>
 
@@ -443,7 +445,7 @@ export function ListingCard({
               )}
             >
               <div className="overflow-hidden">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 px-3 pb-2.5 pt-1 border-t border-border/40 text-muted-foreground">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 px-3 pb-2.5 pt-1.5 border-t border-border/40 text-muted-foreground">
                   {typeof listing.totalRooms === "number" && (
                     <div>
                       <span className="font-medium text-foreground">

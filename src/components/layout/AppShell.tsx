@@ -100,11 +100,11 @@ export function AppShell({ children, lang, dict }: AppShellProps) {
         <div className="flex items-center justify-between px-5 py-4 border-b border-sidebar-border">
           <Link href={`/${lang}`} className="flex items-center gap-3 group">
             <Logo variant="icon" className="size-9 transition-transform group-hover:scale-105" />
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <span className="font-heading font-bold text-lg leading-tight tracking-tight text-sidebar-foreground">
                 {dict?.common?.appName ?? "Ashepashe"}
               </span>
-              <span className="text-xs text-muted-foreground line-clamp-1">
+              <span className="text-xs text-muted-foreground leading-snug">
                 {dict?.common?.tagline ?? "Student Housing"}
               </span>
             </div>

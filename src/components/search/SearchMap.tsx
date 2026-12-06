@@ -3,7 +3,8 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { MapContainer, TileLayer, Marker, Popup, Circle, useMap, useMapEvents } from "react-leaflet"
+import { TileLayer, Marker, Popup, Circle, useMap, useMapEvents } from "react-leaflet"
+import { SafeMapContainer } from "@/components/common/SafeMapContainer"
 import L from "leaflet"
 import { Navigation, LocateFixed, Eye } from "lucide-react"
 import type { ListingCard as ListingCardType } from "@/types"
@@ -131,7 +132,7 @@ export default function SearchMap({
 
   return (
     <div className={`relative h-full w-full overflow-hidden ${className}`}>
-      <MapContainer
+      <SafeMapContainer
         key={mapKey}
         center={mapCenter}
         zoom={center ? 14 : 12}
@@ -270,7 +271,7 @@ export default function SearchMap({
             </Marker>
           )
         })}
-      </MapContainer>
+      </SafeMapContainer>
 
       {/* Radius indicator badge */}
       <div className="absolute top-3 right-3 z-[400] pointer-events-none rounded-full bg-background/90 backdrop-blur-md px-3 py-1 text-xs font-semibold text-foreground border border-border shadow-xs">

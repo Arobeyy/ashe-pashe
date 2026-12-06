@@ -104,22 +104,22 @@ export function OwnerCard({ owner, listingId, currentUserId, lang, dict }: Owner
         <div className="space-y-0.5 min-w-0">
           <Link
             href={`/${lang}/profile/${owner.id}`}
-            className="text-base font-semibold text-foreground hover:text-primary transition-colors truncate block"
+            className="text-base font-semibold text-foreground hover:text-primary transition-colors break-words block"
           >
             {owner.name}
           </Link>
 
           {owner.occupation && (
-            <p className="text-xs text-muted-foreground flex items-center gap-1.5 truncate">
-              <Briefcase className="size-3.5 shrink-0 text-muted-foreground" />
-              <span>{owner.occupation}</span>
+            <p className="text-xs text-muted-foreground flex items-start gap-1.5">
+              <Briefcase className="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
+              <span className="break-words">{owner.occupation}</span>
             </p>
           )}
 
           {owner.education && (
-            <p className="text-xs text-muted-foreground flex items-center gap-1.5 truncate">
-              <GraduationCap className="size-3.5 shrink-0 text-muted-foreground" />
-              <span>{owner.education}</span>
+            <p className="text-xs text-muted-foreground flex items-start gap-1.5">
+              <GraduationCap className="size-3.5 shrink-0 mt-0.5 text-muted-foreground" />
+              <span className="break-words">{owner.education}</span>
             </p>
           )}
         </div>

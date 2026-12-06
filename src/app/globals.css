@@ -85,6 +85,8 @@
   --chart-4: oklch(0.51 0.165 20);
   --chart-5: oklch(0.54 0.080 220);
   --radius: 0.625rem;
+  --listing-card-min-width: 22rem;
+  --listing-card-compact-min-width: 20rem;
   --sidebar: oklch(0.946 0.012 66);
   --sidebar-foreground: oklch(0.255 0.020 42);
   --sidebar-primary: oklch(0.49 0.125 38);
@@ -408,4 +410,14 @@ html.theme-transition main {
   background-color: var(--card) !important;
   color: var(--card-foreground) !important;
   border-color: var(--border) !important;
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--listing-card-min-width)), 1fr));
+}
+
+.listing-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--listing-card-compact-min-width)), 1fr));
 }

@@ -215,7 +215,7 @@ export function SavedListingsContainer({
               "animate-feature-in",
               viewMode === "feed"
                 ? "flex flex-col max-w-3xl mx-auto space-y-6 w-full"
-                : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 w-full",
+                : "listing-grid gap-6 w-full",
             )}
           >
             {displayedListings.map((listing, idx) => (

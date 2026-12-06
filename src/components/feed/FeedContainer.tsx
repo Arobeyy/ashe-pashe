@@ -208,7 +208,7 @@ export function FeedContainer({
 
   return (
     <div className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 pt-6 pb-20 md:py-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border/60">
+      <div className="flex flex-col sm:flex-row sm:items-center md:flex-col md:items-stretch lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-border/60">
         <div>
           <div className="flex items-center gap-2">
             <span className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -226,10 +226,10 @@ export function FeedContainer({
 
         <Link
           href={`/${lang}/search`}
-          className="flex items-center gap-2.5 rounded-xl border border-input bg-card px-3.5 py-2 text-xs md:text-sm text-muted-foreground shadow-xs hover:border-primary/50 hover:text-foreground transition-all sm:w-64"
+          className="flex items-center gap-2.5 rounded-xl border border-input bg-card px-3.5 py-2 text-xs md:text-sm text-muted-foreground shadow-xs hover:border-primary/50 hover:text-foreground transition-all sm:min-w-72 md:w-full lg:w-auto lg:min-w-72"
         >
           <Search className="size-4 text-muted-foreground shrink-0" />
-          <span className="truncate">
+          <span>
             {dict?.feed?.searchPrompt ?? "Search by area or college..."}
           </span>
         </Link>
@@ -408,7 +408,7 @@ export function FeedContainer({
             "animate-feature-in",
             viewMode === "feed"
               ? "flex flex-col max-w-3xl mx-auto space-y-6 w-full"
-              : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 w-full",
+              : "listing-grid gap-6 w-full",
           )}
         >
           {listings.map((listing, idx) => (
